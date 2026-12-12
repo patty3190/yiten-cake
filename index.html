@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>憶點甜 Low-sugar desserts shop</title>
+<meta name="claude:search" content="A bilingual (Traditional Chinese and English) website for a small low-sugar custom cake shop. Visitors pick who the cake is for, its style, flavour, size, colours and dietary needs, then copy a ready-made inquiry message and open the shop's LINE account. Includes a gallery of past cakes, soft pink and wine-red colours, and gentle animations.">
+<meta name="description" content="憶點甜 Low-sugar desserts shop・客製蛋糕圖文選單，挑選造型、口味、尺寸與配色，一鍵整理詢價格式傳到官方 LINE。">
+<link rel="icon" href="images/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=LXGW+WenKai+TC:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a href="#hero" class="brand"><img src="images/logo.jpg" alt="憶點甜 Low-sugar desserts shop"></a>
+    <nav class="nav">
+      <a href="#design" data-i18n="navDesign">設計蛋糕</a>
+      <a href="#gallery" data-i18n="navGallery">作品集</a>
+      <button class="lang" id="langBtn" type="button" aria-label="Switch language">EN</button>
+      <a class="pill-out" href="https://line.me/R/ti/p/@hhr1639h" target="_blank" rel="noopener" data-i18n="lineAsk">LINE 詢價</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="hero" class="hero">
+  <div class="sprinkles" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-text reveal">
+      <p class="kicker" data-i18n="heroKicker">客製蛋糕圖文選單</p>
+      <h1 data-i18n="heroTitle">設計我的蛋糕</h1>
+      <p class="lead" data-i18n="heroLead">從送給誰開始，挑喜歡的造型、口味和配色，搭出屬於這一天的慶祝蛋糕。</p>
+      <div class="hero-btns">
+        <a href="#step1" class="btn" data-i18n="heroBtn">從慶祝對象開始</a>
+        <a href="#gallery" class="btn ghost" data-i18n="heroBtn2">看看作品</a>
+      </div>
+    </div>
+    <figure class="hero-photo reveal">
+      <img src="images/cake-crown-feather.jpg" alt="皇冠羽毛蛋糕" data-i18n-alt="cap0">
+      <figcaption data-i18n="heroCap">憶點甜實拍作品・皇冠羽毛蛋糕</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="design" class="design">
+  <div class="wrap narrow">
+
+    <div class="step reveal" id="step1">
+      <h2><span class="num">1</span><span data-i18n="s1">這顆蛋糕送給誰？</span></h2>
+      <div class="grid2" data-group="who" data-type="single"></div>
+    </div>
+
+    <div class="step reveal" id="step2">
+      <h2><span class="num">2</span><span data-i18n="s2">你想做哪種造型？</span></h2>
+      <div class="grid3" data-group="shape" data-type="single"></div>
+      <div class="chips mt" data-group="shapeExtra" data-type="multi"></div>
+      <p class="note" data-i18n="s2note">也可以選手繪、混搭，或附上參考圖。照片是實拍作品，照片造型的插畫為示意；實際款式會在詢價時確認。</p>
+    </div>
+
+    <div class="step reveal" id="step3">
+      <h2><span class="num">3</span><span data-i18n="s3">想吃哪一口？</span></h2>
+      <div class="chips big" data-group="base" data-type="single"></div>
+      <div class="panel" id="fillPanel">
+        <h3><span data-i18n="fillTitle">戚風夾層</span> <small data-i18n="fillHint">任選兩種</small></h3>
+        <div class="chips" data-group="filling" data-type="multi" data-max="2"></div>
+        <p class="note" data-i18n="fillNote1">水果依當季供應搭配，指定其他水果請先詢問。</p>
+        <p class="note" data-i18n="fillNote2">千層與巴斯克口味可以在 LINE 詢問。</p>
+      </div>
+    </div>
+
+    <div class="step reveal" id="step4">
+      <h2><span class="num">4</span><span data-i18n="s4">幾個人一起吃？</span></h2>
+      <div class="grid3" data-group="size" data-type="single"></div>
+      <p class="note" data-i18n="s4note">人數為切分參考，尺寸依蛋糕體和造型確認。</p>
+    </div>
+
+    <div class="step reveal" id="step5">
+      <h2><span class="num">5</span><span data-i18n="s5">給蛋糕一點個性</span></h2>
+      <p class="sub" data-i18n="s5sub">想讓壽星打開盒子時，有什麼感覺？</p>
+      <div class="grid3" data-group="color" data-type="single"></div>
+      <div class="row-or">
+        <button type="button" class="chip" id="colorLeave" data-i18n="colorLeave">交給菲菲搭配</button>
+        <span data-i18n="colorOr">或自己指定顏色</span>
+      </div>
+      <input type="text" id="colorCustom" class="field" data-i18n-ph="colorPh" placeholder="例如 奶油白＋淡紫">
+    </div>
+
+    <div class="step reveal" id="step6">
+      <h2 class="plain" data-i18n="dietTitle">飲食需求</h2>
+      <p class="sub" data-i18n="dietSub">可先選擇需求，實際可製作的品項與使用食材請於詢價時確認。</p>
+      <div class="chips" data-group="diet" data-type="single"></div>
+      <div class="panel">
+        <h3 data-i18n="allerTitle">需要避開的食材 / 過敏原</h3>
+        <p class="sub small" data-i18n="allerSub">可複選；水果或其他食材請寫明名稱。</p>
+        <div class="chips" data-group="allergen" data-type="multi"></div>
+        <label class="lbl" for="allerDetail" data-i18n="allerDetail">過敏食材詳情（選填）</label>
+        <input type="text" id="allerDetail" class="field" data-i18n-ph="allerPh" placeholder="例如：奇異果、芒果、杏仁">
+        <p class="note" data-i18n="allerNote">此處先收集需求；實際食材、是否能避免交叉接觸，請在訂購前與菲菲確認。</p>
+      </div>
+      <details class="panel more">
+        <summary data-i18n="ingTitle">了解憶點甜的常用食材</summary>
+        <p class="todo" data-i18n="ingBody">（待補：請在這裡寫上常用食材，例如使用的奶油、糖的種類、麵粉等。）</p>
+      </details>
+    </div>
+
+  </div>
+</section>
+
+<section id="gallery" class="gallery">
+  <div class="wrap">
+    <div class="g-head reveal">
+      <div>
+        <h2 class="plain gal-h" data-i18n="galKicker">作品集</h2>
+        <p class="sub" data-i18n="galSub">每一顆都是為某個人、某一天做的。點照片可以放大看。</p>
+      </div>
+      <div class="g-nav">
+        <button type="button" class="round" id="gPrev" aria-label="Previous">‹</button>
+        <button type="button" class="round" id="gNext" aria-label="Next">›</button>
+      </div>
+    </div>
+    <div class="track" id="track" tabindex="0"></div>
+  </div>
+</section>
+
+<section id="send" class="send">
+  <div class="wrap narrow">
+    <div class="card-send reveal">
+      <h2 class="plain big-h" data-i18n="sendTitle">把你的搭配傳給菲菲</h2>
+      <p data-i18n="sendLead">點選喜歡的搭配，填寫取貨資訊，再複製整理好的需求傳到官方 LINE。有參考圖或需要避開的食材，也請一起告訴我。</p>
+      <p class="sub small" data-i18n="sendNote">採預約客製，檔期與報價由官方 LINE 回覆確認。</p>
+      <div class="form2">
+        <label><span data-i18n="fDate">預計取貨日</span><input type="date" id="fDate" class="field"></label>
+        <label><span data-i18n="fBudget">預算（元）</span><input type="text" inputmode="numeric" id="fBudget" class="field" data-i18n-ph="fBudgetPh" placeholder="可留空"></label>
+      </div>
+      <label class="full"><span data-i18n="fPick">取貨方式</span>
+        <select id="fPick" class="field"></select>
+      </label>
+      <h3 data-i18n="mine">我的蛋糕搭配</h3>
+      <textarea id="summary" class="summary" rows="13" readonly></textarea>
+      <div class="send-btns">
+        <button type="button" class="btn ghost" id="copyBtn" data-i18n="copy">複製詢價格式</button>
+        <a class="btn" id="lineBtn" href="https://line.me/R/ti/p/@hhr1639h" target="_blank" rel="noopener" data-i18n="openLine">開啟官方 LINE</a>
+      </div>
+      <p class="toast" id="toast" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <img src="images/logo.jpg" alt="憶點甜" class="foot-logo">
+    <a href="https://line.me/R/ti/p/@hhr1639h" target="_blank" rel="noopener"><span data-i18n="footLine">官方 LINE</span> @hhr1639h</a>
+  </div>
+  <p class="copy">© <span id="yr"></span> 憶點甜 Low-sugar desserts shop</p>
+</footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button type="button" class="round close" id="lbClose" aria-label="Close">×</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+</div>
+
+<a class="float-line" href="https://line.me/R/ti/p/@hhr1639h" target="_blank" rel="noopener" aria-label="LINE">LINE</a>
+
+<script src="app.js"></script>
+</body>
+</html>
