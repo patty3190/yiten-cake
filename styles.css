@@ -193,3 +193,29 @@ select.field{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmln
 .gal-h{font:700 clamp(40px,7vw,64px)/1.1 "LXGW WenKai TC","Noto Sans TC",serif;letter-spacing:.12em;margin:0 0 10px;color:#fff}
 .gallery .sub{font-size:18px}
 .tile span{font-size:17px}
+
+/* 戚風＋水果：展開的水果選單 */
+.fruit-box{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1),opacity .4s,margin .4s}
+.fruit-box.open{grid-template-rows:1fr;opacity:1;margin-top:18px}
+.fruit-in{overflow:hidden}
+.fruit-card{position:relative;border-radius:20px;padding:22px 22px 18px;background:linear-gradient(140deg,#fdf3ec 0%,#f9e4e2 55%,#f4e6f1 100%);box-shadow:inset 0 0 0 1px rgba(142,59,88,.12);overflow:hidden}
+.fruit-card::before{content:"";position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.8),rgba(255,255,255,0) 70%)}
+.fruit-card h4{position:relative;margin:0 0 14px;font:700 22px/1.3 "LXGW WenKai TC","Noto Sans TC",serif;letter-spacing:.06em;color:#5a2a3c}
+.fruit-card h4 small{font:500 15px "Noto Sans TC",sans-serif;color:var(--muted);letter-spacing:0;margin-left:8px}
+.fruits{position:relative;display:flex;flex-wrap:wrap;gap:10px}
+.chip.fruit{display:inline-flex;align-items:center;gap:9px;background:rgba(255,255,255,.75);border-color:rgba(142,59,88,.15);font-family:"LXGW WenKai TC","Noto Sans TC",serif;letter-spacing:.04em;padding:0 18px 0 12px}
+.chip.fruit i{width:20px;height:20px;border-radius:50%;flex:none;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.75) 0 18%,transparent 19%),var(--c);box-shadow:inset 0 -2px 0 rgba(0,0,0,.12);transition:transform .3s}
+.chip.fruit:hover i{transform:rotate(-20deg) scale(1.12)}
+.chip.fruit small{font:500 12px "Noto Sans TC",sans-serif;background:#fff3d1;color:#8a5a00;border-radius:999px;padding:2px 8px;letter-spacing:0}
+.chip.fruit[aria-pressed=true]{background:var(--wine);color:#fff;border-color:var(--wine)}
+.chip.fruit[aria-pressed=true] i{box-shadow:0 0 0 2px #fff}
+.chip.fruit[aria-pressed=true] small{background:rgba(255,255,255,.22);color:#fff}
+.fruit-box.open .chip.fruit{animation:rise .5s cubic-bezier(.2,.9,.3,1.3) both}
+.fruit-box.open .chip.fruit:nth-child(2){animation-delay:.05s}.fruit-box.open .chip.fruit:nth-child(3){animation-delay:.1s}.fruit-box.open .chip.fruit:nth-child(4){animation-delay:.15s}.fruit-box.open .chip.fruit:nth-child(5){animation-delay:.2s}.fruit-box.open .chip.fruit:nth-child(6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(10px) scale(.9)}}
+.season-h{position:relative;display:flex;align-items:baseline;gap:10px;margin:18px 0 10px;padding-top:14px;border-top:1px dashed rgba(142,59,88,.25)}
+.season-h em{font:italic 500 17px/1 "Cormorant Garamond",Georgia,serif;color:var(--wine);opacity:.7}
+.season-h span{font:700 17px "LXGW WenKai TC","Noto Sans TC",serif;letter-spacing:.06em;color:#5a2a3c}
+.fruit-warn{position:relative;margin:12px 0 0;font-size:15px;color:#8a5a00}
+.fruit-warn:empty{display:none}
+.fruit-warn:not(:empty){background:#fff6dc;border-radius:12px;padding:10px 14px;animation:fade .3s}

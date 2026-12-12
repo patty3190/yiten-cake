@@ -13,18 +13,19 @@ const sub = o => (lang === 'en' && o.enSub) ? o.enSub : (o.zhSub || '');
 /* ---------- 狀態 ---------- */
 let lang = 'zh';
 try { lang = localStorage.getItem('ydt-lang') || 'zh'; } catch(e) {}
-const state = { who:[], shape:[], shapeExtra:[], base:[], filling:[], size:[], color:[], diet:[], allergen:[], colorLeave:false };
+const state = { who:[], shape:[], shapeExtra:[], base:[], filling:[], fruit:[], size:[], color:[], diet:[], allergen:[], colorLeave:false };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function renderGroups(){
   document.querySelectorAll('[data-group]').forEach(box => {
-    const g = box.dataset.group, list = OPTS[g] || [];
+    const g = box.dataset.group, sb = box.dataset.sub, list = (OPTS[g] || []).filter(o => !sb || (sb === 'season') === !!o.season);
     box.innerHTML = list.map(o => {
       const t = ttl(o), s = sub(o), id = esc(o.id), on = state[g].includes(o.id);
       if (g === 'who') return `<button type="button" class="opt who" data-id="${id}" aria-pressed="${on}"><em aria-hidden="true">${esc(o.orn || '')}</em><b>${esc(t)}</b><span>${esc(s)}</span></button>`;
       if (g === 'shape') return `<button type="button" class="opt card" data-id="${id}" aria-pressed="${on}"><div class="pic">${o.image ? `<img src="${esc(imgPath(o.image))}" alt="" loading="lazy">` : photoCakeSVG}</div><b>${esc(t)}</b><span>${esc(s)}</span></button>`;
       if (g === 'color') return `<button type="button" class="opt card" data-id="${id}" aria-pressed="${on}"><div class="pic">${colorCake(safeColor(o.second), safeColor(o.main))}</div><b>${esc(t)}</b><div class="dots">${[o.main, o.second].map(c=>`<i style="background:${safeColor(c)}"></i>`).join('')}</div><span>${esc(s)}</span></button>`;
+      if (g === 'fruit') { const tag = lang === 'en' ? o.enTag : o.zhTag; return `<button type="button" class="chip fruit" data-id="${id}" aria-pressed="${on}"><i style="--c:${safeColor(o.color)}"></i>${esc(t)}${tag ? `<small>${esc(tag)}</small>` : ''}</button>`; }
       if (g === 'size') return `<button type="button" class="opt size" data-id="${id}" aria-pressed="${on}"><b>${esc(t)}</b><span>${esc(s)}</span></button>`;
       return `<button type="button" class="chip" data-id="${id}" aria-pressed="${on}">${esc(t)}</button>`;
     }).join('');
@@ -40,6 +41,11 @@ function updateFillLock(){
   document.querySelectorAll('[data-group=filling] .chip').forEach(c => { c.disabled = full && c.getAttribute('aria-pressed') !== 'true'; });
   const chiffon = state.base.includes('chiffon') || state.base.length === 0;
   $('#fillPanel').classList.toggle('off', !chiffon);
+  const showFruit = state.filling.includes('fruit') && state.base.includes('chiffon');
+  $('#fruitBox').classList.toggle('open', showFruit);
+  $('#fruitBox').inert = !showFruit;
+  const notes = state.fruit.map(id => find('fruit', id)).map(o => lang === 'en' ? (o.enNote || o.zhNote) : o.zhNote).filter(Boolean);
+  $('#fruitWarn').textContent = showFruit ? notes.join(' ') : '';
 }
 
 document.addEventListener('click', e => {
@@ -85,7 +91,7 @@ function buildSummary(flash){
     [L[0], label('who', state.who)],
     [L[1], shape],
     [L[2], name('base', state.base)],
-    [L[3], state.base.length && !state.base.includes('chiffon') ? '' : name('filling', state.filling)],
+    [L[3], state.base.length && !state.base.includes('chiffon') ? '' : state.filling.map(id => { const n = name('filling', [id]); return id === 'fruit' && state.fruit.length && state.base.includes('chiffon') ? (lang === 'zh' ? `${n}（${name('fruit', state.fruit)}）` : `${n} (${name('fruit', state.fruit)})`) : n; }).join(tx('sep'))],
     [L[4], name('diet', state.diet)],
     [L[5], allergy],
     [L[6], label('size', state.size)],

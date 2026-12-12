@@ -67,6 +67,17 @@
       <div class="panel" id="fillPanel">
         <h3><span data-i18n="fillTitle">戚風夾層</span> <small data-i18n="fillHint">任選兩種</small></h3>
         <div class="chips" data-group="filling" data-type="multi" data-max="2"></div>
+        <div class="fruit-box" id="fruitBox">
+          <div class="fruit-in">
+            <div class="fruit-card">
+              <h4><span data-i18n="fruitTitle">想放哪些水果？</span> <small data-i18n="fruitHint">可複選</small></h4>
+              <div class="fruits" data-group="fruit" data-sub="regular" data-type="multi"></div>
+              <p class="season-h"><em aria-hidden="true">In season</em><span data-i18n="fruitSeason">當季水果</span></p>
+              <div class="fruits" data-group="fruit" data-sub="season" data-type="multi"></div>
+              <p class="fruit-warn" id="fruitWarn" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
         <p class="note" data-i18n="fillNote1">水果依當季供應搭配，指定其他水果請先詢問。</p>
         <p class="note" data-i18n="fillNote2">千層與巴斯克口味可以在 LINE 詢問。</p>
       </div>

@@ -72,6 +72,18 @@
     "zh": "千層與巴斯克口味可以在 LINE 詢問。",
     "en": "Ask us on LINE about mille-crêpe and Basque flavours."
   },
+  "fruitTitle": {
+    "zh": "想放哪些水果？",
+    "en": "Which fruits?"
+  },
+  "fruitHint": {
+    "zh": "可複選",
+    "en": "Pick any"
+  },
+  "fruitSeason": {
+    "zh": "當季水果",
+    "en": "In season now"
+  },
   "s4": {
     "zh": "幾個人一起吃？",
     "en": "How many people?"

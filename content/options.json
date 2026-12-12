@@ -125,6 +125,68 @@
       "en": "Oreo"
     }
   ],
+  "fruit": [
+    {
+      "id": "blueberry",
+      "zh": "藍莓",
+      "en": "Blueberry",
+      "color": "#4f5fa8",
+      "season": false
+    },
+    {
+      "id": "greengrape",
+      "zh": "綠葡萄",
+      "en": "Green grape",
+      "color": "#a7c46a",
+      "season": false
+    },
+    {
+      "id": "kiwi",
+      "zh": "奇異果",
+      "en": "Kiwi",
+      "color": "#7fa047",
+      "season": false
+    },
+    {
+      "id": "dragon",
+      "zh": "火龍果",
+      "en": "Dragon fruit",
+      "color": "#d63f7c",
+      "season": false
+    },
+    {
+      "id": "tangerine",
+      "zh": "砂糖橘",
+      "en": "Sugar tangerine",
+      "color": "#f29b38",
+      "season": false
+    },
+    {
+      "id": "kyoho",
+      "zh": "巨峰葡萄",
+      "en": "Kyoho grape",
+      "color": "#5e3566",
+      "season": false
+    },
+    {
+      "id": "mango",
+      "zh": "芒果",
+      "en": "Mango",
+      "color": "#f3bf3c",
+      "season": true,
+      "zhTag": "注意過敏",
+      "enTag": "Allergy check",
+      "zhNote": "芒果是常見過敏水果，請先確認吃蛋糕的人不會過敏。",
+      "enNote": "Mango is a common allergen. Please check that no one eating the cake is allergic."
+    },
+    {
+      "id": "strawberry",
+      "zh": "草莓",
+      "en": "Strawberry",
+      "color": "#e2474f",
+      "season": true
+    }
+  ],
   "size": [
     {
       "id": "4",

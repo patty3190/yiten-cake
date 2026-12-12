@@ -65,6 +65,20 @@ content:
           - { name: id, label: "代號（英文，不重複；既有的請勿修改）", type: string, required: true }
           - { name: zh, label: "中文", type: string, required: true }
           - { name: en, label: "英文", type: string }
+      - name: fruit
+        label: "3. 夾層水果（選了戚風＋水果才會出現）"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "代號（英文，不重複；既有的請勿修改）", type: string, required: true }
+          - { name: zh, label: "中文", type: string, required: true }
+          - { name: en, label: "英文", type: string }
+          - { name: color, label: "顏色圓點（例如 #e2474f）", type: string }
+          - { name: season, label: "當季水果", type: boolean }
+          - { name: zhTag, label: "中文小標籤（例如 注意過敏）", type: string }
+          - { name: enTag, label: "英文小標籤", type: string }
+          - { name: zhNote, label: "選到時顯示的中文提醒", type: string }
+          - { name: enNote, label: "選到時顯示的英文提醒", type: string }
       - name: size
         label: "4. 尺寸"
         type: object
@@ -221,6 +235,24 @@ content:
           - { name: en, label: "英文", type: string }
       - name: fillNote2
         label: "步驟 3｜說明二"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: fruitTitle
+        label: "步驟 3｜水果標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: fruitHint
+        label: "步驟 3｜水果提示"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: fruitSeason
+        label: "步驟 3｜當季水果小標"
         type: object
         fields:
           - { name: zh, label: "中文", type: string }
