@@ -1,0 +1,515 @@
+# Pages CMS 後台設定：https://app.pagescms.org
+media:
+  input: images
+  output: /images
+
+content:
+  - name: gallery
+    label: "作品集照片"
+    type: file
+    path: content/gallery.json
+    list: true
+    fields:
+      - { name: image, label: "照片", type: image, required: true }
+      - { name: zh, label: "中文名稱", type: string, required: true }
+      - { name: en, label: "英文名稱", type: string }
+  - name: options
+    label: "選單選項"
+    type: file
+    path: content/options.json
+    fields:
+      - name: who
+        label: "1. 送給誰"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "代號（英文，不重複；既有的請勿修改）", type: string, required: true }
+          - { name: zh, label: "中文", type: string, required: true }
+          - { name: zhSub, label: "中文小字", type: string }
+          - { name: en, label: "英文", type: string }
+          - { name: enSub, label: "英文小字", type: string }
+          - { name: orn, label: "英文裝飾小字", type: string }
+      - name: shape
+        label: "2. 造型"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "代號（英文，不重複；既有的請勿修改）", type: string, required: true }
+          - { name: zh, label: "中文", type: string, required: true }
+          - { name: zhSub, label: "中文小字", type: string }
+          - { name: en, label: "英文", type: string }
+          - { name: enSub, label: "英文小字", type: string }
+          - { name: image, label: "圖片（留空會顯示插畫）", type: image }
+      - name: shapeExtra
+        label: "2. 造型（其他小按鈕）"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "代號（英文，不重複；既有的請勿修改）", type: string, required: true }
+          - { name: zh, label: "中文", type: string, required: true }
+          - { name: en, label: "英文", type: string }
+      - name: base
+        label: "3. 蛋糕體"
+        type: object
+        list: true
+        description: "代號 chiffon（戚風）被選時會顯示夾層選項"
+        fields:
+          - { name: id, label: "代號（英文，不重複；既有的請勿修改）", type: string, required: true }
+          - { name: zh, label: "中文", type: string, required: true }
+          - { name: en, label: "英文", type: string }
+      - name: filling
+        label: "3. 戚風夾層"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "代號（英文，不重複；既有的請勿修改）", type: string, required: true }
+          - { name: zh, label: "中文", type: string, required: true }
+          - { name: en, label: "英文", type: string }
+      - name: size
+        label: "4. 尺寸"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "代號（英文，不重複；既有的請勿修改）", type: string, required: true }
+          - { name: zh, label: "中文", type: string, required: true }
+          - { name: zhSub, label: "中文小字", type: string }
+          - { name: en, label: "英文", type: string }
+          - { name: enSub, label: "英文小字", type: string }
+      - name: color
+        label: "5. 配色"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "代號（英文，不重複；既有的請勿修改）", type: string, required: true }
+          - { name: zh, label: "中文", type: string, required: true }
+          - { name: zhSub, label: "中文小字", type: string }
+          - { name: en, label: "英文", type: string }
+          - { name: enSub, label: "英文小字", type: string }
+          - { name: main, label: "主色（例如 #f4a7b1）", type: string }
+          - { name: second, label: "副色", type: string }
+      - name: diet
+        label: "飲食需求"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "代號（英文，不重複；既有的請勿修改）", type: string, required: true }
+          - { name: zh, label: "中文", type: string, required: true }
+          - { name: en, label: "英文", type: string }
+      - name: allergen
+        label: "過敏原"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "代號（英文，不重複；既有的請勿修改）", type: string, required: true }
+          - { name: zh, label: "中文", type: string, required: true }
+          - { name: en, label: "英文", type: string }
+      - name: pick
+        label: "取貨方式"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "代號（英文，不重複；既有的請勿修改）", type: string, required: true }
+          - { name: zh, label: "中文", type: string, required: true }
+          - { name: en, label: "英文", type: string }
+  - name: site
+    label: "網站文字"
+    type: file
+    path: content/site.json
+    fields:
+      - { name: heroImage, label: "首頁｜大圖", type: image }
+      - name: navDesign
+        label: "首頁｜選單「設計蛋糕」"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: navGallery
+        label: "首頁｜選單「作品集」"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: lineAsk
+        label: "首頁｜右上 LINE 按鈕"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: heroKicker
+        label: "首頁｜小標"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: heroTitle
+        label: "首頁｜大標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: heroLead
+        label: "首頁｜介紹文字"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: text }
+          - { name: en, label: "英文", type: text }
+      - name: heroBtn
+        label: "首頁｜主按鈕"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: heroBtn2
+        label: "首頁｜第二個按鈕"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: heroCap
+        label: "首頁｜大圖說明"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: cap0
+        label: "首頁｜大圖替代文字"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: s1
+        label: "步驟 1 標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: s2
+        label: "步驟 2 標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: s2note
+        label: "步驟 2 說明"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: text }
+          - { name: en, label: "英文", type: text }
+      - name: s3
+        label: "步驟 3 標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: fillTitle
+        label: "步驟 3｜夾層標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: fillHint
+        label: "步驟 3｜夾層提示"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: fillNote1
+        label: "步驟 3｜說明一"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: fillNote2
+        label: "步驟 3｜說明二"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: s4
+        label: "步驟 4 標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: s4note
+        label: "步驟 4 說明"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: s5
+        label: "步驟 5 標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: s5sub
+        label: "步驟 5 副標"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: colorLeave
+        label: "步驟 5｜交給菲菲按鈕"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: colorOr
+        label: "步驟 5｜自己指定顏色文字"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: colorPh
+        label: "步驟 5｜顏色輸入框提示"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: dietTitle
+        label: "飲食需求｜標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: dietSub
+        label: "飲食需求｜說明"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: text }
+          - { name: en, label: "英文", type: text }
+      - name: allerTitle
+        label: "過敏原｜標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: allerSub
+        label: "過敏原｜說明"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: allerDetail
+        label: "過敏原｜詳情標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: allerPh
+        label: "過敏原｜輸入框提示"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: allerNote
+        label: "過敏原｜提醒"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: text }
+          - { name: en, label: "英文", type: text }
+      - name: ingTitle
+        label: "常用食材｜標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: ingBody
+        label: "常用食材｜內容"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: text }
+          - { name: en, label: "英文", type: text }
+      - name: galKicker
+        label: "作品集｜標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: galSub
+        label: "作品集｜說明"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: text }
+          - { name: en, label: "英文", type: text }
+      - name: sendTitle
+        label: "詢價區｜標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: sendLead
+        label: "詢價區｜說明"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: text }
+          - { name: en, label: "英文", type: text }
+      - name: sendNote
+        label: "詢價區｜小字"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: fDate
+        label: "詢價區｜取貨日欄位"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: fBudget
+        label: "詢價區｜預算欄位"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: fBudgetPh
+        label: "詢價區｜預算提示"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: fPick
+        label: "詢價區｜取貨方式欄位"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: mine
+        label: "詢價區｜我的蛋糕搭配"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: copy
+        label: "詢價區｜複製按鈕"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: openLine
+        label: "詢價區｜LINE 按鈕"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: footLine
+        label: "頁尾｜官方 LINE 文字"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: copied
+        label: "詢價區｜複製成功訊息"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: copyFail
+        label: "詢價區｜複製失敗訊息"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: max2
+        label: "夾層超過兩種的提示"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: pickPh
+        label: "詢價區｜取貨方式預設文字"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: sumWho
+        label: "詢價格式｜送給誰"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: sumShape
+        label: "詢價格式｜造型"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: sumBase
+        label: "詢價格式｜蛋糕體"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: sumFill
+        label: "詢價格式｜夾層"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: sumDiet
+        label: "詢價格式｜飲食需求"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: sumAller
+        label: "詢價格式｜過敏"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: sumSize
+        label: "詢價格式｜尺寸"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: sumColor
+        label: "詢價格式｜配色"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: sumDate
+        label: "詢價格式｜取貨日"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: sumBudget
+        label: "詢價格式｜預算"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: sumPick
+        label: "詢價格式｜取貨方式"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: hello
+        label: "詢價格式｜開頭問候"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: sep
+        label: "詢價格式｜項目之間的分隔符號"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: leave
+        label: "詢價格式｜交給菲菲搭配"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: yuan
+        label: "詢價格式｜預算單位"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }

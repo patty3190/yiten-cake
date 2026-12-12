@@ -10,16 +10,21 @@
 - `images/cake-crown-feather.jpg` 首頁大圖（從截圖裁切，可換成原圖）
 - `images/gallery/` 作品集照片
 
-## 常見修改
-- **新增作品照**：把照片放進 `images/gallery/`，再到 `app.js` 的 `GALLERY` 加一行 `{src:'檔名.jpg', zh:'中文名稱', en:'English name'}`。
-- **改文字**：`app.js` 最上面的 `T.zh`（中文）和 `T.en`（英文）。
-- **常用食材說明**：`app.js` 裡的 `ingBody`（目前是待補文字）。
-- **取貨方式選項**：`app.js` 裡 `OPTS.pick`。
+## 用後台編輯（Pages CMS）
+文字、選項、作品集都放在 `content/` 資料夾，後台設定在 `.pages.yml`。
+1. 打開 https://app.pagescms.org ，用 GitHub 帳號登入。
+2. 第一次會要求安裝 Pages CMS 的 GitHub App，選擇 `yiten-cake` 這個 repo 即可。
+3. 進入 `yiten-cake` 之後，左邊有三個區塊：
+   - **作品集照片**：新增、刪除、排序照片，填中英文名稱。
+   - **選單選項**：送給誰、造型、口味、夾層、尺寸、配色、飲食需求、過敏原、取貨方式。
+   - **網站文字**：每段文字的中文和英文、首頁大圖。
+4. 按 Save 存檔後，Cloudflare 會自動重新部署，大約 1 分鐘網站就更新。
 
-## 部署到 Cloudflare Pages
-1. 登入 https://dash.cloudflare.com → Workers & Pages → Create → Pages → **Upload assets**（直接上傳）。
-2. 專案名稱例如 `yidiantian`，把整個資料夾（含 index.html 與 images）拖進去 → Deploy。
-3. 完成後網址會是 `https://yidiantian.pages.dev`；之後要更新，在同一專案按 **Create new deployment** 再上傳一次。
-4. 要用自己的網域：專案 → Custom domains → Set up a custom domain。
+小提醒：選項裡的「代號」是程式在用的，既有的請不要改；新增選項時填一個不重複的英文即可。蛋糕體的 `chiffon` 代表戚風，選到它才會顯示夾層。
 
-（若之後放到 GitHub，也可選 Connect to Git，Build command 留空、Output directory 填 `/`。）
+## 部署到 Cloudflare Pages（連接 GitHub，自動更新）
+1. 登入 https://dash.cloudflare.com → Workers & Pages → Create → Pages → **Connect to Git**。
+2. 授權 GitHub，選 `patty3190/yiten-cake`。
+3. Framework preset 選 None，Build command 留空，Build output directory 填 `/`，按 Save and Deploy。
+4. 完成後網址是 `https://<專案名稱>.pages.dev`。之後在後台或 GitHub 改內容，都會自動更新網站。
+5. 要用自己的網域：專案 → Custom domains。

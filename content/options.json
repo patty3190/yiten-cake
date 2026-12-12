@@ -1,0 +1,277 @@
+{
+  "who": [
+    {
+      "id": "baby",
+      "zh": "寶寶初見",
+      "en": "Hello, baby",
+      "zhSub": "彌月・周歲・抓周",
+      "enSub": "Full-month · 1st birthday",
+      "orn": "Little one"
+    },
+    {
+      "id": "kids",
+      "zh": "小小派對",
+      "en": "Little party",
+      "zhSub": "小朋友生日",
+      "enSub": "Kids' birthdays",
+      "orn": "Party"
+    },
+    {
+      "id": "love",
+      "zh": "專屬慶生",
+      "en": "Just for you",
+      "zhSub": "朋友・另一半",
+      "enSub": "Friends · partner",
+      "orn": "For you"
+    },
+    {
+      "id": "elder",
+      "zh": "福壽時光",
+      "en": "Golden years",
+      "zhSub": "長輩祝壽",
+      "enSub": "Elders' birthdays",
+      "orn": "Blessings"
+    }
+  ],
+  "shape": [
+    {
+      "id": "fruit",
+      "zh": "水果花圈",
+      "en": "Fruit wreath",
+      "zhSub": "當季水果圍一圈",
+      "enSub": "A ring of seasonal fruit",
+      "image": "/images/gallery/cake-1780.jpg"
+    },
+    {
+      "id": "photo",
+      "zh": "照片造型",
+      "en": "Photo cake",
+      "zhSub": "把相片放上蛋糕",
+      "enSub": "Your photo on top",
+      "image": ""
+    },
+    {
+      "id": "3d",
+      "zh": "立體造型",
+      "en": "3D design",
+      "zhSub": "用公仔或翻糖點綴",
+      "enSub": "Figures or fondant",
+      "image": "/images/gallery/cake-1781.jpg"
+    }
+  ],
+  "shapeExtra": [
+    {
+      "id": "hand",
+      "zh": "手繪",
+      "en": "Hand-drawn"
+    },
+    {
+      "id": "mix",
+      "zh": "混搭",
+      "en": "Mix & match"
+    },
+    {
+      "id": "ref",
+      "zh": "我有參考圖",
+      "en": "I have a reference picture"
+    }
+  ],
+  "base": [
+    {
+      "id": "chiffon",
+      "zh": "戚風",
+      "en": "Chiffon"
+    },
+    {
+      "id": "crepe",
+      "zh": "千層",
+      "en": "Mille-crêpe"
+    },
+    {
+      "id": "basque",
+      "zh": "巴斯克",
+      "en": "Basque cheesecake"
+    },
+    {
+      "id": "rec",
+      "zh": "想聽推薦",
+      "en": "Recommend one"
+    }
+  ],
+  "filling": [
+    {
+      "id": "fruit",
+      "zh": "水果",
+      "en": "Fruit"
+    },
+    {
+      "id": "pudding",
+      "zh": "布丁",
+      "en": "Pudding"
+    },
+    {
+      "id": "taro",
+      "zh": "芋頭",
+      "en": "Taro"
+    },
+    {
+      "id": "caramel",
+      "zh": "焦糖脆片",
+      "en": "Caramel crunch"
+    },
+    {
+      "id": "oreo",
+      "zh": "Oreo",
+      "en": "Oreo"
+    }
+  ],
+  "size": [
+    {
+      "id": "4",
+      "zh": "4 吋",
+      "en": "4 inch",
+      "zhSub": "約 2–3 人",
+      "enSub": "2–3 people"
+    },
+    {
+      "id": "6",
+      "zh": "6 吋",
+      "en": "6 inch",
+      "zhSub": "約 4–6 人",
+      "enSub": "4–6 people"
+    },
+    {
+      "id": "8",
+      "zh": "8 吋",
+      "en": "8 inch",
+      "zhSub": "約 6–10 人",
+      "enSub": "6–10 people"
+    },
+    {
+      "id": "10",
+      "zh": "10 吋",
+      "en": "10 inch",
+      "zhSub": "約 10–12 人",
+      "enSub": "10–12 people"
+    },
+    {
+      "id": "12",
+      "zh": "12 吋",
+      "en": "12 inch",
+      "zhSub": "約 12–18 人",
+      "enSub": "12–18 people"
+    },
+    {
+      "id": "other",
+      "zh": "其他尺寸",
+      "en": "Other size",
+      "zhSub": "可以詢問",
+      "enSub": "Just ask"
+    }
+  ],
+  "color": [
+    {
+      "id": "sweet",
+      "zh": "甜甜可愛",
+      "en": "Sweet & cute",
+      "zhSub": "蜜桃粉＋奶油黃",
+      "enSub": "Peach pink + butter yellow",
+      "main": "#f4a7b1",
+      "second": "#fde08c"
+    },
+    {
+      "id": "fresh",
+      "zh": "清新自然",
+      "en": "Fresh & natural",
+      "zhSub": "鼠尾草綠＋米白",
+      "enSub": "Sage green + ivory",
+      "main": "#a7c2a3",
+      "second": "#eee0c8"
+    },
+    {
+      "id": "party",
+      "zh": "熱鬧派對",
+      "en": "Party time",
+      "zhSub": "亮黃＋天空藍",
+      "enSub": "Sunny yellow + sky blue",
+      "main": "#f4c25a",
+      "second": "#9ccdf0"
+    }
+  ],
+  "diet": [
+    {
+      "id": "ovo",
+      "zh": "蛋奶素",
+      "en": "Lacto-ovo vegetarian"
+    },
+    {
+      "id": "lacto",
+      "zh": "奶素",
+      "en": "Lacto vegetarian"
+    },
+    {
+      "id": "vegan",
+      "zh": "純素",
+      "en": "Vegan"
+    }
+  ],
+  "allergen": [
+    {
+      "id": "nuts",
+      "zh": "堅果",
+      "en": "Tree nuts"
+    },
+    {
+      "id": "peanut",
+      "zh": "花生",
+      "en": "Peanuts"
+    },
+    {
+      "id": "dairy",
+      "zh": "奶類",
+      "en": "Dairy"
+    },
+    {
+      "id": "egg",
+      "zh": "蛋",
+      "en": "Egg"
+    },
+    {
+      "id": "gluten",
+      "zh": "含麩質穀物",
+      "en": "Gluten"
+    },
+    {
+      "id": "soy",
+      "zh": "大豆",
+      "en": "Soy"
+    },
+    {
+      "id": "sesame",
+      "zh": "芝麻",
+      "en": "Sesame"
+    },
+    {
+      "id": "fruit",
+      "zh": "水果",
+      "en": "Fruit"
+    },
+    {
+      "id": "other",
+      "zh": "其他",
+      "en": "Other"
+    }
+  ],
+  "pick": [
+    {
+      "id": "self",
+      "zh": "自取",
+      "en": "Pick up in person"
+    },
+    {
+      "id": "deliver",
+      "zh": "外送 / 宅配（請在 LINE 詢問）",
+      "en": "Delivery (please ask on LINE)"
+    }
+  ]
+}

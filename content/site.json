@@ -1,0 +1,267 @@
+{
+  "heroImage": "/images/cake-crown-feather.jpg",
+  "navDesign": {
+    "zh": "設計蛋糕",
+    "en": "Design"
+  },
+  "navGallery": {
+    "zh": "作品集",
+    "en": "Gallery"
+  },
+  "lineAsk": {
+    "zh": "LINE 詢價",
+    "en": "Ask on LINE"
+  },
+  "heroKicker": {
+    "zh": "客製蛋糕圖文選單",
+    "en": "Custom cake menu"
+  },
+  "heroTitle": {
+    "zh": "設計我的蛋糕",
+    "en": "Design my cake"
+  },
+  "heroLead": {
+    "zh": "從送給誰開始，挑喜歡的造型、口味和配色，搭出屬於這一天的慶祝蛋糕。",
+    "en": "Start with who it's for, then pick the style, flavour and colours to build a cake made for this very day."
+  },
+  "heroBtn": {
+    "zh": "從慶祝對象開始",
+    "en": "Start with who it's for"
+  },
+  "heroBtn2": {
+    "zh": "看看作品",
+    "en": "See our cakes"
+  },
+  "heroCap": {
+    "zh": "憶點甜實拍作品・皇冠羽毛蛋糕",
+    "en": "Made by Yi Dian Tian · Crown & feather cake"
+  },
+  "cap0": {
+    "zh": "皇冠羽毛蛋糕",
+    "en": "Crown and feather cake"
+  },
+  "s1": {
+    "zh": "這顆蛋糕送給誰？",
+    "en": "Who is this cake for?"
+  },
+  "s2": {
+    "zh": "你想做哪種造型？",
+    "en": "Which style would you like?"
+  },
+  "s2note": {
+    "zh": "也可以選手繪、混搭，或附上參考圖。照片是實拍作品，照片造型的插畫為示意；實際款式會在詢價時確認。",
+    "en": "You can also choose hand-drawn, a mix, or send a reference picture. Photos are real cakes; the photo-cake drawing is only an illustration. Final details are confirmed when you ask for a quote."
+  },
+  "s3": {
+    "zh": "想吃哪一口？",
+    "en": "What flavour?"
+  },
+  "fillTitle": {
+    "zh": "戚風夾層",
+    "en": "Chiffon fillings"
+  },
+  "fillHint": {
+    "zh": "任選兩種",
+    "en": "Pick any two"
+  },
+  "fillNote1": {
+    "zh": "水果依當季供應搭配，指定其他水果請先詢問。",
+    "en": "Fruit follows the season. Please ask first if you'd like a specific fruit."
+  },
+  "fillNote2": {
+    "zh": "千層與巴斯克口味可以在 LINE 詢問。",
+    "en": "Ask us on LINE about mille-crêpe and Basque flavours."
+  },
+  "s4": {
+    "zh": "幾個人一起吃？",
+    "en": "How many people?"
+  },
+  "s4note": {
+    "zh": "人數為切分參考，尺寸依蛋糕體和造型確認。",
+    "en": "Servings are a guide; the size is confirmed based on the cake and design."
+  },
+  "s5": {
+    "zh": "給蛋糕一點個性",
+    "en": "Give it some personality"
+  },
+  "s5sub": {
+    "zh": "想讓壽星打開盒子時，有什麼感覺？",
+    "en": "How should the birthday star feel when they open the box?"
+  },
+  "colorLeave": {
+    "zh": "交給菲菲搭配",
+    "en": "Let Fifi choose"
+  },
+  "colorOr": {
+    "zh": "或自己指定顏色",
+    "en": "or name your own colours"
+  },
+  "colorPh": {
+    "zh": "例如 奶油白＋淡紫",
+    "en": "e.g. cream white + lilac"
+  },
+  "dietTitle": {
+    "zh": "飲食需求",
+    "en": "Dietary needs"
+  },
+  "dietSub": {
+    "zh": "可先選擇需求，實際可製作的品項與使用食材請於詢價時確認。",
+    "en": "Choose what applies; what we can make and the ingredients used are confirmed with your quote."
+  },
+  "allerTitle": {
+    "zh": "需要避開的食材 / 過敏原",
+    "en": "Ingredients to avoid / allergens"
+  },
+  "allerSub": {
+    "zh": "可複選；水果或其他食材請寫明名稱。",
+    "en": "Choose any; please name specific fruits or other ingredients."
+  },
+  "allerDetail": {
+    "zh": "過敏食材詳情（選填）",
+    "en": "Allergy details (optional)"
+  },
+  "allerPh": {
+    "zh": "例如：奇異果、芒果、杏仁",
+    "en": "e.g. kiwi, mango, almond"
+  },
+  "allerNote": {
+    "zh": "此處先收集需求；實際食材、是否能避免交叉接觸，請在訂購前與菲菲確認。",
+    "en": "This only collects your needs. Please confirm ingredients and cross-contact with Fifi before ordering."
+  },
+  "ingTitle": {
+    "zh": "了解憶點甜的常用食材",
+    "en": "Ingredients we usually use"
+  },
+  "ingBody": {
+    "zh": "（待補：請在這裡寫上常用食材，例如使用的奶油、糖的種類、麵粉等。）",
+    "en": "(To fill in: list your usual ingredients here, e.g. butter, type of sweetener, flour.)"
+  },
+  "galKicker": {
+    "zh": "作品集",
+    "en": "Gallery"
+  },
+  "galSub": {
+    "zh": "每一顆都是為某個人、某一天做的。點照片可以放大看。",
+    "en": "Each one was made for someone, for one special day. Tap a photo to see it larger."
+  },
+  "sendTitle": {
+    "zh": "把你的搭配傳給菲菲",
+    "en": "Send your choices to Fifi"
+  },
+  "sendLead": {
+    "zh": "點選喜歡的搭配，填寫取貨資訊，再複製整理好的需求傳到官方 LINE。有參考圖或需要避開的食材，也請一起告訴我。",
+    "en": "Pick what you like, add your pickup details, then copy the ready-made message and send it on our official LINE. Let us know about reference pictures or anything to avoid."
+  },
+  "sendNote": {
+    "zh": "採預約客製，檔期與報價由官方 LINE 回覆確認。",
+    "en": "Made to order by reservation. Availability and price are confirmed on LINE."
+  },
+  "fDate": {
+    "zh": "預計取貨日",
+    "en": "Pickup date"
+  },
+  "fBudget": {
+    "zh": "預算（元）",
+    "en": "Budget (NT$)"
+  },
+  "fBudgetPh": {
+    "zh": "可留空",
+    "en": "Optional"
+  },
+  "fPick": {
+    "zh": "取貨方式",
+    "en": "Pickup method"
+  },
+  "mine": {
+    "zh": "我的蛋糕搭配",
+    "en": "My cake"
+  },
+  "copy": {
+    "zh": "複製詢價格式",
+    "en": "Copy inquiry"
+  },
+  "openLine": {
+    "zh": "開啟官方 LINE",
+    "en": "Open official LINE"
+  },
+  "footLine": {
+    "zh": "官方 LINE",
+    "en": "Official LINE"
+  },
+  "copied": {
+    "zh": "已複製！打開 LINE 貼上傳給菲菲就可以囉 ♡",
+    "en": "Copied! Paste it in LINE and send it to Fifi ♡"
+  },
+  "copyFail": {
+    "zh": "無法自動複製，請長按上方文字手動複製。",
+    "en": "Couldn't copy automatically. Please select the text above and copy it."
+  },
+  "max2": {
+    "zh": "夾層最多選兩種喔",
+    "en": "You can pick up to two fillings"
+  },
+  "pickPh": {
+    "zh": "請選擇",
+    "en": "Please choose"
+  },
+  "sumWho": {
+    "zh": "送給誰",
+    "en": "For"
+  },
+  "sumShape": {
+    "zh": "想要的造型",
+    "en": "Style"
+  },
+  "sumBase": {
+    "zh": "蛋糕體",
+    "en": "Cake base"
+  },
+  "sumFill": {
+    "zh": "戚風夾層（選兩種）",
+    "en": "Chiffon fillings (pick two)"
+  },
+  "sumDiet": {
+    "zh": "飲食需求",
+    "en": "Dietary needs"
+  },
+  "sumAller": {
+    "zh": "過敏 / 需避開的食材",
+    "en": "Allergies / avoid"
+  },
+  "sumSize": {
+    "zh": "人數或尺寸",
+    "en": "Servings or size"
+  },
+  "sumColor": {
+    "zh": "想要的配色",
+    "en": "Colours"
+  },
+  "sumDate": {
+    "zh": "預計取貨日",
+    "en": "Pickup date"
+  },
+  "sumBudget": {
+    "zh": "預算",
+    "en": "Budget"
+  },
+  "sumPick": {
+    "zh": "取貨方式",
+    "en": "Pickup method"
+  },
+  "hello": {
+    "zh": "你好，我想詢問客製蛋糕：",
+    "en": "Hi! I'd like to ask about a custom cake:"
+  },
+  "sep": {
+    "zh": "、",
+    "en": ", "
+  },
+  "leave": {
+    "zh": "交給菲菲搭配",
+    "en": "Let Fifi choose"
+  },
+  "yuan": {
+    "zh": " 元",
+    "en": " NT$"
+  }
+}
