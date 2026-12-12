@@ -57,6 +57,15 @@ content:
           - { name: id, label: "代號（英文，不重複；既有的請勿修改）", type: string, required: true }
           - { name: zh, label: "中文", type: string, required: true }
           - { name: en, label: "英文", type: string }
+      - name: flavor
+        label: "3. 戚風蛋糕體口味（選了戚風才會出現）"
+        type: object
+        list: true
+        fields:
+          - { name: id, label: "代號（英文，不重複；既有的請勿修改）", type: string, required: true }
+          - { name: zh, label: "中文", type: string, required: true }
+          - { name: en, label: "英文", type: string }
+          - { name: color, label: "顏色圓點（例如 #6b4226）", type: string }
       - name: filling
         label: "3. 戚風夾層"
         type: object
@@ -211,6 +220,30 @@ content:
           - { name: en, label: "英文", type: text }
       - name: s3
         label: "步驟 3 標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: flavorTitle
+        label: "步驟 3｜蛋糕體口味標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: flavorHint
+        label: "步驟 3｜蛋糕體口味提示"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: flavorNoteTitle
+        label: "步驟 3｜口味建議標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: flavorNote
+        label: "步驟 3｜口味建議（用 ｜ 分隔，每段會變成一個小標籤）"
         type: object
         fields:
           - { name: zh, label: "中文", type: string }
@@ -487,6 +520,12 @@ content:
           - { name: en, label: "英文", type: string }
       - name: sumBase
         label: "詢價格式｜蛋糕體"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: sumFlavor
+        label: "詢價格式｜蛋糕體口味"
         type: object
         fields:
           - { name: zh, label: "中文", type: string }

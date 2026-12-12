@@ -98,6 +98,56 @@
       "en": "Recommend one"
     }
   ],
+  "flavor": [
+    {
+      "id": "vanilla",
+      "zh": "香草（原味）",
+      "en": "Vanilla (original)",
+      "color": "#f3e2ae"
+    },
+    {
+      "id": "chocolate",
+      "zh": "巧克力",
+      "en": "Chocolate",
+      "color": "#6b4226"
+    },
+    {
+      "id": "matcha",
+      "zh": "抹茶",
+      "en": "Matcha",
+      "color": "#8fb35a"
+    },
+    {
+      "id": "oolong",
+      "zh": "烏龍",
+      "en": "Oolong tea",
+      "color": "#b07a3a"
+    },
+    {
+      "id": "earlgrey",
+      "zh": "伯爵紅茶",
+      "en": "Earl Grey tea",
+      "color": "#8b7a99"
+    },
+    {
+      "id": "assam",
+      "zh": "阿薩姆奶茶",
+      "en": "Assam milk tea",
+      "color": "#c9a27a"
+    },
+    {
+      "id": "taro",
+      "zh": "紫薯芋頭",
+      "en": "Purple sweet potato & taro",
+      "color": "#9b7bc0"
+    },
+    {
+      "id": "berry",
+      "zh": "莓果",
+      "en": "Berry",
+      "color": "#c8406a"
+    }
+  ],
   "filling": [
     {
       "id": "fruit",

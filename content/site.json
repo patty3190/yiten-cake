@@ -56,6 +56,22 @@
     "zh": "想吃哪一口？",
     "en": "What flavour?"
   },
+  "flavorTitle": {
+    "zh": "蛋糕體口味（含奶油）",
+    "en": "Cake flavour (incl. cream)"
+  },
+  "flavorHint": {
+    "zh": "選一種",
+    "en": "Pick one"
+  },
+  "flavorNoteTitle": {
+    "zh": "（0–5 歲小朋友）建議挑選口味",
+    "en": "Suggested for kids aged 0–5"
+  },
+  "flavorNote": {
+    "zh": "原味｜藍莓｜莓果｜芝麻｜紫薯",
+    "en": "Original | Blueberry | Berry | Sesame | Purple sweet potato"
+  },
   "fillTitle": {
     "zh": "戚風夾層",
     "en": "Chiffon fillings"
@@ -239,6 +255,10 @@
   "sumBase": {
     "zh": "蛋糕體",
     "en": "Cake base"
+  },
+  "sumFlavor": {
+    "zh": "蛋糕體口味（含奶油）",
+    "en": "Cake flavour (incl. cream)"
   },
   "sumFill": {
     "zh": "戚風夾層（選兩種）",

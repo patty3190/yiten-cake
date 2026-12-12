@@ -228,3 +228,5 @@ select.field{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmln
 .fruit-note p{margin:2px 0;font-size:16px;font-weight:700;color:var(--ink);line-height:1.6}
 .fn-lines{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px!important}
 .fn-lines span{background:var(--pink);color:var(--wine);border-radius:999px;padding:3px 12px;font-size:15px;white-space:nowrap}
+.flavor-card{margin-bottom:0}
+#flavorBox.open{margin:18px 0 0}
