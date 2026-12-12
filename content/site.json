@@ -84,6 +84,18 @@
     "zh": "當季水果",
     "en": "In season now"
   },
+  "fruitNoteTitle": {
+    "zh": "選水果前請看",
+    "en": "Before you pick"
+  },
+  "fruitNote1": {
+    "zh": "5 歲以下小朋友，不選巧克力。",
+    "en": "No chocolate for children under 5."
+  },
+  "fruitNote2": {
+    "zh": "4 吋：水果挑 2 樣｜6 吋：水果選 3 樣｜8 吋以上：綜合水果",
+    "en": "4 inch: pick 2 fruits | 6 inch: pick 3 fruits | 8 inch and up: mixed fruit"
+  },
   "s4": {
     "zh": "幾個人一起吃？",
     "en": "How many people?"

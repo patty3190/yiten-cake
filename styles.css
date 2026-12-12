@@ -219,3 +219,12 @@ select.field{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmln
 .fruit-warn{position:relative;margin:12px 0 0;font-size:15px;color:#8a5a00}
 .fruit-warn:empty{display:none}
 .fruit-warn:not(:empty){background:#fff6dc;border-radius:12px;padding:10px 14px;animation:fade .3s}
+
+.fruit-note{position:relative;display:flex;gap:14px;align-items:flex-start;background:#fff;border:2px solid var(--wine);border-radius:16px;padding:14px 16px;margin:0 0 16px;box-shadow:0 8px 22px -14px rgba(142,59,88,.6)}
+.fruit-box.open .fruit-note{animation:nudge .9s .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes nudge{0%{transform:scale(.96);opacity:0}60%{transform:scale(1.02);opacity:1}100%{transform:scale(1)}}
+.fn-mark{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--wine);color:#fff;font:900 17px/1 "Noto Sans TC",sans-serif}
+.fruit-note strong{display:block;font:700 18px/1.4 "LXGW WenKai TC","Noto Sans TC",serif;color:var(--wine);letter-spacing:.05em;margin-bottom:4px}
+.fruit-note p{margin:2px 0;font-size:16px;font-weight:700;color:var(--ink);line-height:1.6}
+.fn-lines{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px!important}
+.fn-lines span{background:var(--pink);color:var(--wine);border-radius:999px;padding:3px 12px;font-size:15px;white-space:nowrap}

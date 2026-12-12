@@ -257,6 +257,24 @@ content:
         fields:
           - { name: zh, label: "中文", type: string }
           - { name: en, label: "英文", type: string }
+      - name: fruitNoteTitle
+        label: "步驟 3｜水果備註標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: fruitNote1
+        label: "步驟 3｜水果備註一"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: fruitNote2
+        label: "步驟 3｜水果備註二（用 ｜ 分隔，每段會變成一個小標籤）"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
       - name: s4
         label: "步驟 4 標題"
         type: object
