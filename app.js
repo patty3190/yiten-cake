@@ -133,56 +133,6 @@ function heroTitle(){
   h.innerHTML = `<span class="sr">${esc(text)}</span><span aria-hidden="true">${text.split(/\s+/).map(w => /^[\x21-\x7e]+$/.test(w) ? `<span class="w">${chars(w)}</span>` : chars(w)).join(' ')}</span>`;
 }
 
-/* ---------- 跟著選項變化的小蛋糕 ---------- */
-const INK = 'stroke="#3a2a2e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
-const FILL_COLORS = {fruit:'#e2474f', pudding:'#f6cf5b', taro:'#b79bd6', caramel:'#c98a3b', oreo:'#4a4040'};
-const CAKE_SIZE = {4:.7, 6:.8, 8:.9, 10:1, 12:1.1};
-const TOPPER = {
-  baby:`<circle cx="132" cy="44" r="13" fill="#fde08c" ${INK}/><path d="M132 57v36" ${INK}/><path d="M127 43h.1M137 43h.1M128 49q4 4 8 0" fill="none" ${INK}/>`,
-  kids:`<path d="M132 60q-6 16 0 34" fill="none" ${INK}/><ellipse cx="132" cy="42" rx="14" ry="17" fill="#9ccdf0" ${INK}/><path d="M126 35q2-5 6-5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
-  love:`<path d="M132 58v36" ${INK}/><path d="M132 60c-26-16-16-34-6-32q5 1 6 7q1-6 6-7c10-2 20 16-6 32z" fill="#e2566f" ${INK}/>`,
-  elder:`<path d="M132 60v34" ${INK}/><path d="M132 26c18 8 20 34 0 36c-20-2-18-28 0-36z" fill="#f7a9a0" ${INK}/><path d="M132 34q-5 12 0 24" fill="none" ${INK}/>`
-};
-const FIGURE = {
-  photo:`<path d="M72 74v18" ${INK}/><rect x="54" y="38" width="36" height="38" rx="4" fill="#fff" ${INK}/><circle cx="72" cy="52" r="6" fill="#f1a98c"/><path d="M61 70c2-12 20-12 22 0z" fill="#b8a6dc"/>`,
-  '3d':`<circle cx="60" cy="54" r="6" fill="#d9a873" ${INK}/><circle cx="82" cy="54" r="6" fill="#d9a873" ${INK}/><ellipse cx="71" cy="86" rx="14" ry="13" fill="#d9a873" ${INK}/><circle cx="71" cy="64" r="15" fill="#d9a873" ${INK}/><path d="M66 62h.1M76 62h.1" ${INK}/><ellipse cx="71" cy="70" rx="5" ry="3.5" fill="#fff"/>`
-};
-const FRUIT_SPOTS = [[52,92],[146,92],[62,103],[138,103],[84,88],[116,88],[47,100],[153,100]];
-const myCake = $('#myCake');
-myCake.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="176" rx="74" ry="12" fill="#eadbd4"/><g class="size"><g class="body">
-<path d="M40 98v62q0 14 60 14t60-14V98z" data-c="side" ${INK}/>
-<path data-c="top" d="M40 98v18q6 12 12 0q4-6 8 4q5 12 11 0L100 98l29 22q6 12 11 0q4-10 8-4q6 12 12 0V98z"/>
-<ellipse cx="100" cy="98" rx="60" ry="16" data-c="top" ${INK}/>
-<path d="M100 157l-28 15q28 4 56 0z" fill="#eadbd4"/>
-<path data-c="sponge" d="M100 98L72 112v60l28-15zM100 98l28 14v60l-28-15z" ${INK}/>
-<g class="lines"></g><g class="figure"></g><g class="topper"></g>
-<g><rect x="96" y="62" width="8" height="32" rx="3" fill="#fff" ${INK}/><path class="flame" d="M100 42q9 10 0 17q-9-7 0-17z" fill="#f9b233"/></g>
-<g class="fruits-on"></g></g></g></svg>`;
-const setPart = (sel, html) => { const el = myCake.querySelector(sel); if (el.dataset.now !== html) { el.dataset.now = html; el.innerHTML = html; } };
-function drawCake(wobble){
-  const one = g => state[g][0], base = one('base'), color = one('color') && find('color', one('color'));
-  const flavor = base === 'chiffon' && one('flavor') && find('flavor', one('flavor'));
-  const paint = {
-    side: base === 'basque' ? '#e8b56d' : color ? safeColor(color.main) : '#fff6ea',
-    top: base === 'basque' ? '#8a5230' : color ? safeColor(color.second) : '#f8cdd4',
-    sponge: base === 'basque' ? '#fbe6b0' : flavor ? safeColor(flavor.color) : '#f8e3b0'
-  };
-  myCake.querySelectorAll('[data-c]').forEach(el => { el.style.fill = paint[el.dataset.c]; });
-  // 切面：千層畫很多層，巴斯克沒有夾層，其他畫兩層夾餡
-  const cut = (y, c, w) => `<path d="M74 ${y + 13}L100 ${y}L126 ${y + 13}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
-  const fills = !base || base === 'chiffon' ? state.filling.map(id => FILL_COLORS[id] || '#fffaf0') : [];
-  setPart('.lines', base === 'basque' ? '' : base === 'crepe' ? [106,113,120,127,134,141,148].map(y => cut(y, '#d9a55c', 2)).join('') : cut(118, fills[0] || '#fffaf0', 7) + cut(138, fills[1] || fills[0] || '#fffaf0', 7));
-  const drop = html => html ? `<g class="drop">${html}</g>` : '';
-  setPart('.topper', drop(TOPPER[one('who')]));
-  setPart('.figure', drop(FIGURE[one('shape')]));
-  const picked = base === 'chiffon' && state.filling.includes('fruit') ? state.fruit.map(id => safeColor(find('fruit', id).color)) : [];
-  const fruits = picked.length ? picked : one('shape') === 'fruit' ? ['#e2474f','#4f5fa8','#a7c46a','#f29b38'] : [];
-  setPart('.fruits-on', fruits.length ? FRUIT_SPOTS.map(([x, y], i) => `<g class="drop" style="--i:${i}"><circle cx="${x}" cy="${y}" r="7.5" fill="${fruits[i % fruits.length]}" stroke="#3a2a2e" stroke-width="2.5"/><circle cx="${x - 2.5}" cy="${y - 2.5}" r="2" fill="#fff" opacity=".8"/></g>`).join('') : '');
-  myCake.style.setProperty('--s', CAKE_SIZE[one('size')] || .9);
-  if (wobble) { myCake.classList.remove('wob'); void myCake.offsetWidth; myCake.classList.add('wob'); }
-}
-new IntersectionObserver(([en]) => { myCake.classList.toggle('show', en.isIntersecting); myCake.tabIndex = en.isIntersecting ? 0 : -1; }, {rootMargin:'-45% 0px -45% 0px'}).observe($('#design'));
-
 /* ---------- 詢價格式 ---------- */
 const find = (g, id) => (OPTS[g] || []).find(o => o.id === id) || {zh:id};
 const label = (g, ids) => ids.map(id => { const o = find(g, id), t = ttl(o), su = sub(o); return su ? (lang === 'zh' ? `${t}（${su}）` : `${t} (${su})`) : t; }).join(tx('sep'));
@@ -210,7 +160,6 @@ function buildSummary(flash){
   ];
   const colon = lang === 'zh' ? '：' : ': ';
   $('#summary').value = t.hello + '\n' + rows.map(([k, v]) => k + colon + v).join('\n');
-  drawCake(flash);
   if (flash) { const s = $('#summary'); s.classList.remove('flash'); void s.offsetWidth; s.classList.add('flash'); }
 }
 
@@ -237,7 +186,6 @@ function applyLang(){
   document.querySelectorAll('[data-i18n-label]').forEach(el => el.setAttribute('aria-label', tx(el.dataset.i18nLabel)));
   $('#langBtn').textContent = lang === 'zh' ? 'EN' : '中文';
   document.title = lang === 'zh' ? '憶點甜 Low-sugar desserts shop｜設計我的蛋糕' : 'Yi Dian Tian · Low-sugar desserts shop | Design my cake';
-  $('#myCake').setAttribute('aria-label', tx('myCake') || $('#myCake').getAttribute('aria-label'));
   heroTitle(); heroLabel(); heroStart();
   renderGroups(); renderGallery(); buildSummary(false);
 }
