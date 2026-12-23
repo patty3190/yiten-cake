@@ -143,146 +143,141 @@ $('#langBtn').addEventListener('click', () => {
   applyLang();
 });
 
-/* ---------- 作品集：照片掛在吊桿上，滑動時會晃，點了會翻轉飛出來 ---------- */
-const track = $('#track'), view = $('#cakeView');
+/* ---------- 作品集：照片由右往左慢慢展示，點了會翻轉飛出來 ---------- */
+const track = $('#track'), row = $('#row'), view = $('#cakeView');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canHover = matchMedia('(hover: hover)').matches;   // 手機點過後 :hover 會殘留，不能當作滑鼠停留
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const pad2 = n => String(n).padStart(2, '0');
-const START = 3;            // 一開始停在第幾張（從 0 算）
-const SIDE = 60;            // 兩側照片側身的角度
+const DRIFT = 38;           // 自動展示的速度（每秒幾像素）
+const REST = 1500;          // 手動滑動後，停多久再繼續（毫秒）
 
-let rail = [];              // 每張照片的動畫狀態
-let pitch = 160, cardW = 280, now = -1;
-let lastX = 0, speed = 0, lastT = 0, running = false;
+const ratios = {};          // 每張照片的寬高比，載入後才知道
+let pos = 0, pace = 0, lastT = 0, restUntil = 0, glide = null;
+let hovering = false, touching = false, onScreen = false, paused = false, tabbing = false;
 
+const tiles = i => [...row.querySelectorAll(`.tile[data-i="${i}"]`)];
+const loopW = () => { const t = tiles(0); return t.length > 1 ? t[1].offsetLeft - t[0].offsetLeft : 0; };
+const setPos = p => {
+  const w = loopW();
+  if (w) { while (p >= w * 2) { p -= w; if (glide) { glide.from -= w; glide.to -= w; } } while (p < w * .5) { p += w; if (glide) { glide.from += w; glide.to += w; } } }
+  pos = p; track.scrollLeft = Math.floor(p);
+  row.style.transform = `translate3d(${(Math.floor(p) - p).toFixed(3)}px,0,0)`;
+};
+
+/* 照片排三輪，才能無限循環；只有中間那輪給鍵盤和螢幕閱讀器使用 */
 function renderGallery(){
-  const x = track.scrollLeft, first = !rail.length;
-  track.innerHTML = GALLERY.map((g, i) => `<div class="slot"><button type="button" class="tile" tabindex="-1" data-i="${i}" aria-label="${esc(ttl(g))}"><svg class="hook" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M50 14L4 60M50 14L96 60" vector-effect="non-scaling-stroke"/></svg><i class="hook-ring"></i><span class="pic"><img src="${esc(imgPath(g.image))}" alt="" loading="lazy" draggable="false"></span></button></div>`).join('');
-  rail = [...track.querySelectorAll('.tile')].map((el, i) => ({el, ang:0, swing:0, vel:0, hover:0, over:false, k:70 + (i * 37 % 40)}));
-  now = -1;
-  measure();
-  if (first) track.scrollLeft = lastX = pitch * Math.min(START, Math.max(0, rail.length - 1));
-  else track.scrollLeft = lastX = x;
-  wake();
+  const first = !row.children.length;
+  row.innerHTML = [0, 1, 2].map(k => GALLERY.map((g, i) => `<button type="button" class="tile" data-i="${i}"${k === 1 ? '' : ' tabindex="-1" aria-hidden="true"'}><span class="pic" style="--ar:${ratios[g.image] || .8}"><img src="${esc(imgPath(g.image))}" alt="" loading="lazy" draggable="false"></span><span class="cap">${esc(ttl(g))}</span></button>`).join('')).join('');
+  if (!GALLERY.length) return;
+  setPos(first ? loopW() : pos);
   if (view.open) fillView();
 }
-function measure(){
-  const s = track.querySelector('.slot'); if (!s) return;
-  pitch = s.getBoundingClientRect().width; cardW = rail[0].el.offsetWidth;
-}
-const focusIndex = () => clamp(Math.round(track.scrollLeft / pitch), 0, Math.max(0, rail.length - 1));
-const goTo = (i, smooth = true) => track.scrollTo({left: clamp(i, 0, rail.length - 1) * pitch, behavior: smooth && !calm ? 'smooth' : 'instant'});
+/* 照片載入後依原圖比例顯示，不裁切；同時修正位置，畫面不會跳 */
+row.addEventListener('load', e => {
+  const im = e.target, tile = im.closest('.tile'), g = tile && GALLERY[+tile.dataset.i];
+  if (!g || !im.naturalWidth || ratios[g.image]) return;
+  const mark = [...row.children].find(t => t.offsetLeft + t.offsetWidth > pos), before = mark ? mark.offsetLeft : 0;
+  ratios[g.image] = im.naturalWidth / im.naturalHeight;
+  tiles(tile.dataset.i).forEach(t => t.querySelector('.pic').style.setProperty('--ar', ratios[g.image]));
+  const shift = mark ? mark.offsetLeft - before : 0;
+  if (shift) { if (glide) { glide.from += shift; glide.to += shift; } if (drag) drag.left += shift; setPos(pos + shift); }
+}, true);
 
-/* ---------- 吊桿 ---------- */
-function wake(){ if (!running) { running = true; lastT = performance.now(); requestAnimationFrame(frame); } }
+const ease = t => 1 - Math.pow(1 - t, 3);
 function frame(t){
-  const dt = clamp((t - lastT) / 1000, .001, .034); lastT = t;
-  const x = track.scrollLeft, v = (x - lastX) / dt; lastX = x;
-  speed += (v - speed) * Math.min(1, dt * 14);
-  const f = x / pitch, push = calm ? 0 : clamp(-speed * .013, -20, 20);
-  let busy = Math.abs(speed) > 2;
-  rail.forEach((r, i) => {
-    const d = i - f;
-    if (!calm) {
-      r.vel += ((push - r.swing) * r.k - r.vel * 4.2) * dt;
-      r.swing += r.vel * dt;
-      r.hover += ((r.over ? 1 : 0) - r.hover) * Math.min(1, dt * 10);
-      if (Math.abs(r.vel) > .15 || Math.abs(r.swing) > .05 || Math.abs(r.hover - (r.over ? 1 : 0)) > .01) busy = true;
+  const dt = clamp((t - lastT) / 1000, 0, .05); lastT = t;
+  if (onScreen && !view.open && GALLERY.length) {
+    if (!drag && Math.abs(track.scrollLeft - Math.floor(pos)) > 1.5) {   // 使用者自己在滑
+      pos = track.scrollLeft; glide = null; pace = 0; restUntil = t + REST;
     }
-    const c = clamp(d, -1, 1), turn = Math.sin(c * Math.PI / 2);
-    r.ang = turn * SIDE * (1 - r.hover * .45);
-    const far = Math.abs(d);
-    r.el.style.transform = `translateX(${(c * cardW * .3).toFixed(1)}px) perspective(2000px) rotateZ(${r.swing.toFixed(2)}deg) rotateY(${r.ang.toFixed(2)}deg) skewX(${(-r.vel * .03).toFixed(2)}deg)`;
-    r.el.parentNode.style.zIndex = 100 - Math.round(far * 2);
-    r.el.style.setProperty('--sh', (clamp(far, 0, 1) * .28 * (1 - r.hover)).toFixed(2));
-  });
-  const n = focusIndex();
-  if (n !== now && GALLERY[n]) {
-    now = n;
-    $('#gCount').textContent = `${pad2(n + 1)} / ${pad2(rail.length)}`;
-    const b = $('#gName'); b.textContent = ttl(GALLERY[n]);
-    b.classList.remove('swap'); void b.offsetWidth; b.classList.add('swap');
-    $('#gPrev').disabled = n === 0; $('#gNext').disabled = n === rail.length - 1;
+    if (glide) {
+      const k = clamp((t - glide.t) / 650, 0, 1), g = glide;
+      setPos(g.from + (g.to - g.from) * ease(k));
+      if (k === 1) { glide = null; restUntil = t + REST; }
+    } else if (!touching && !drag) {
+      const go = !calm && !paused && !hovering && t > restUntil && !(tabbing && track.contains(document.activeElement));
+      pace += ((go ? DRIFT : 0) - pace) * Math.min(1, dt * 4);
+      if (pace > .5) setPos(pos + pace * dt);
+    }
   }
-  if (busy) requestAnimationFrame(frame); else running = false;
+  if (onScreen) requestAnimationFrame(frame);
 }
-track.addEventListener('scroll', wake, {passive:true});
-addEventListener('resize', () => { const i = Math.max(0, now); measure(); goTo(i, false); wake(); });
+new IntersectionObserver(es => {
+  const on = es[es.length - 1].isIntersecting;
+  if (on) track.classList.add('in');
+  if (on && !onScreen) { onScreen = true; lastT = performance.now(); requestAnimationFrame(frame); }
+  onScreen = on;
+}, {threshold:.05}).observe(track);
 
-let aim = null, aimT;
 function nudge(dir){
-  aim = clamp((aim ?? focusIndex()) + dir, 0, rail.length - 1);
-  clearTimeout(aimT); aimT = setTimeout(() => aim = null, 600);
-  goTo(aim);
+  const from = glide ? glide.to : pos, edge = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+  const xs = [...row.children].map(t => t.offsetLeft - edge);
+  const to = dir > 0 ? xs.find(x => x > from + 4) : xs.filter(x => x < from - 4).pop();
+  if (to == null) return;
+  if (calm) return setPos(to);
+  glide = {from:pos, to, t:performance.now()}; pace = 0;
 }
 $('#gPrev').addEventListener('click', () => nudge(-1));
 $('#gNext').addEventListener('click', () => nudge(1));
-$('#gOpen').addEventListener('click', () => openView(focusIndex()));
+$('#gPause').hidden = calm;
+$('#gPause').addEventListener('click', e => { paused = !paused; restUntil = 0; e.currentTarget.setAttribute('aria-pressed', paused); });
 track.addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); nudge(e.key === 'ArrowRight' ? 1 : -1); }
-  if ((e.key === 'Enter' || e.key === ' ') && e.target === track) { e.preventDefault(); openView(focusIndex()); }
 });
-const setOver = (e, on) => {
-  const tile = e.target.closest?.('.tile'); if (!tile || e.pointerType !== 'mouse' || tile.contains(e.relatedTarget)) return;
-  const r = rail[+tile.dataset.i]; if (!r) return;
-  r.over = on; if (on && !calm) r.vel += (e.movementX >= 0 ? -1 : 1) * 38;
-  wake();
-};
-track.addEventListener('pointerover', e => setOver(e, true));
-track.addEventListener('pointerout', e => setOver(e, false));
+/* 用 Tab 鍵逐張看的時候先停住 */
+addEventListener('keydown', e => { if (e.key === 'Tab') tabbing = true; }, true);
+addEventListener('pointerdown', () => { tabbing = false; }, true);
+track.addEventListener('pointerenter', e => { if (canHover && e.pointerType === 'mouse') hovering = true; });
+track.addEventListener('pointerleave', () => { hovering = false; });
+track.addEventListener('touchstart', () => { touching = true; glide = null; pace = 0; }, {passive:true});
+['touchend', 'touchcancel'].forEach(n => track.addEventListener(n, () => { touching = false; restUntil = performance.now() + REST; }, {passive:true}));
 
 /* 滑鼠拖曳（手機用原生滑動） */
-let drag = null, dragged = false, settle;
+let drag = null, dragged = false;
 track.addEventListener('pointerdown', e => {
   dragged = false;
   if (e.pointerType !== 'mouse' || e.button) return;
-  drag = {x:e.clientX, left:track.scrollLeft};
+  glide = null; drag = {x:e.clientX, left:pos, last:e.clientX, t:e.timeStamp, v:0};
 });
 addEventListener('pointermove', e => {
   if (!drag) return;
   const dx = e.clientX - drag.x;
-  if (!dragged && Math.abs(dx) > 6) { dragged = true; clearTimeout(settle); track.classList.add('drag'); }
-  if (dragged) track.scrollTo({left:drag.left - dx, behavior:'instant'});
+  if (Math.abs(dx) > 6) { dragged = true; track.classList.add('drag'); }
+  if (!dragged) return;
+  drag.v = drag.v * .6 + (e.clientX - drag.last) / Math.max(1, e.timeStamp - drag.t) * 400;
+  drag.last = e.clientX; drag.t = e.timeStamp;
+  const want = drag.left - dx; setPos(want); drag.left += pos - want;
 });
 const endDrag = () => {
-  if (!drag) return; drag = null;
-  if (!dragged) return;
-  goTo(Math.round((track.scrollLeft + speed * .22) / pitch));
-  settle = setTimeout(() => track.classList.remove('drag'), 700);
+  if (!drag) return;
+  const v = drag.v; drag = null; track.classList.remove('drag');
+  if (dragged && !calm) glide = {from:pos, to:pos - clamp(v, -1800, 1800) * .25, t:performance.now()};
 };
 addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
 track.addEventListener('click', e => {
   const tile = e.target.closest('.tile');
   if (dragged) { dragged = false; return; }
-  if (tile) openView(+tile.dataset.i);
+  if (tile) openView(+tile.dataset.i, tile);
 });
-
-/* 第一次看到作品集時，整排照片滑進來 */
-if (!calm) new IntersectionObserver((es, o) => {
-  if (!es[0].isIntersecting || !rail.length) return;
-  o.disconnect();
-  if (Math.abs(track.scrollLeft - START * pitch) > 2) return;
-  rail.forEach((r, i) => { r.vel = -130 - (i * 53 % 60); });
-  wake();
-}, {threshold:.5}).observe(track);
 
 /* ---------- 翻轉出來的大圖 ---------- */
 const fly = $('#cvFly'), swing = $('#cvSwing'), card = $('#cvCard'), info = $('#cvInfo'), tag = $('#cvTag');
-let cur = 0, closing = false, swapT, spinOn = false, spinT = 0;
+let cur = 0, home = null, closing = false, swapT, spinOn = false, spinT = 0;
 const spin = {a:0, v:0, to:0, z:0, zv:0, held:false};
 
 function fillView(){
   const g = GALLERY[cur]; if (!g) return;
-  const im = $('#cvImg'), thumb = rail[cur].el.querySelector('img');
+  const im = $('#cvImg'), thumb = home.querySelector('img');
   const ratio = el => { if (el.naturalWidth) card.style.setProperty('--ar', el.naturalWidth / el.naturalHeight); };
   im.onload = () => ratio(im);
   if (im.getAttribute('src') !== imgPath(g.image)) im.src = imgPath(g.image);
   ratio(thumb);
   im.alt = ttl(g);
   $('#cvName').textContent = $('#cvBackName').textContent = ttl(g);
-  $('#cvCount').textContent = `${pad2(cur + 1)} / ${pad2(rail.length)}`;
+  $('#cvCount').textContent = `${pad2(cur + 1)} / ${pad2(GALLERY.length)}`;
   tag.textContent = pad2(cur + 1);
-  $('#cvPrev').disabled = cur === 0; $('#cvNext').disabled = cur === rail.length - 1;
+  $('#cvPrev').disabled = cur === 0; $('#cvNext').disabled = cur === GALLERY.length - 1;
 }
 function paint(){
   card.style.transform = `perspective(1400px) rotateY(${spin.a.toFixed(2)}deg)`;
@@ -301,58 +296,59 @@ function spinFrame(t){
   if (spin.held || Math.abs(spin.v) > .3 || Math.abs(spin.to - spin.a) > .1 || Math.abs(spin.zv) > .2 || Math.abs(spin.z) > .05) requestAnimationFrame(spinFrame);
   else spinOn = false;
 }
-/* 從吊桿上那張照片的位置，算出大圖的起點 */
-function fromTile(){
-  const a = rail[cur].el.querySelector('.pic').getBoundingClientRect();
-  const s = fly.getBoundingClientRect(), h = card.offsetHeight;
-  const cx = s.left + s.width / 2, cy = s.top + 58 + h / 2, k = rail[cur].el.querySelector('.pic').offsetHeight / h;
-  return `translate(${a.left + a.width / 2 - cx}px,${a.top + a.height / 2 - cy - (1 - k) * 29}px) scale(${k})`;
+/* 這張照片在展示列上的位置：取離畫面中央最近的那一份 */
+function nearest(i){
+  const mid = pos + track.clientWidth / 2;
+  return tiles(i).sort((a, b) => Math.abs(a.offsetLeft + a.offsetWidth / 2 - mid) - Math.abs(b.offsetLeft + b.offsetWidth / 2 - mid))[0];
 }
-function openView(i){
+const hideTile = i => row.querySelectorAll('.tile').forEach(t => t.classList.toggle('gone', +t.dataset.i === i));
+/* 從展示列上那張照片的位置，算出大圖的起點 */
+function fromTile(){
+  const a = home.querySelector('.pic').getBoundingClientRect(), s = fly.getBoundingClientRect();
+  return `translate(${a.left + a.width / 2 - s.left - s.width / 2}px,${a.top + a.height / 2 - s.top - s.height / 2}px) scale(${a.height / card.offsetHeight})`;
+}
+function openView(i, tile){
   if (view.open || !GALLERY[i]) return;
-  cur = i; closing = false;
+  cur = i; home = tile || nearest(i); closing = false; glide = null; pace = 0;
   fillView();
   view.classList.remove('closing');
   view.showModal();
   document.documentElement.style.overflow = 'hidden';
   $('#cvClose').focus({preventScroll:true});
-  const r = rail[i];
-  spin.a = calm ? 0 : r.ang; spin.v = 0; spin.to = calm ? 0 : 360; spin.z = r.swing; spin.zv = 70;
+  spin.a = 0; spin.v = 0; spin.to = calm ? 0 : 360; spin.z = 0; spin.zv = 70;
   fly.getAnimations().forEach(a => a.cancel());
   if (!calm) {
     const from = fromTile();
     fly.animate([{transform:from}, {transform:'none'}], {duration:850, easing:'cubic-bezier(.2,.85,.25,1)'});
     info.classList.add('off'); setTimeout(() => info.classList.remove('off'), 380);
   }
-  r.el.classList.add('gone');
+  hideTile(i);
   paint(); spinWake();
-  goTo(i);
 }
 function closeView(){
   if (!view.open || closing) return;
   closing = true; clearTimeout(swapT);
-  const r = rail[cur];
   const done = () => {
     view.close(); view.classList.remove('closing'); info.classList.remove('off');
     document.documentElement.style.overflow = '';
-    rail.forEach(x => x.el.classList.remove('gone'));
+    hideTile(-1);
     fly.getAnimations().forEach(a => a.cancel());
-    r.over = false; if (!calm) r.vel = 90;
-    track.focus({preventScroll:true}); wake();
+    hovering = canHover && track.matches(':hover'); restUntil = performance.now() + REST;
+    (tiles(cur)[1] || home).focus({preventScroll:true});
   };
+  home = nearest(cur);
+  const l = home.offsetLeft - pos;
+  if (l < 0 || l + home.offsetWidth > track.clientWidth) { setPos(home.offsetLeft - (track.clientWidth - home.offsetWidth) / 2); home = nearest(cur); }
   if (calm) return done();
-  goTo(cur, false); wake();
   spin.to = Math.round(spin.a / 360) * 360 - 360;
   info.classList.add('off'); view.classList.add('closing');
   const a = fly.animate([{transform:'none', opacity:1}, {transform:fromTile(), opacity:1}], {duration:620, easing:'cubic-bezier(.5,0,.2,1)', fill:'forwards'});
   a.onfinish = done;
 }
 function stepView(dir){
-  const n = cur + dir; if (closing || n < 0 || n >= rail.length) return;
-  rail[cur].el.classList.remove('gone');
-  cur = n;
-  rail[cur].el.classList.add('gone');
-  goTo(cur); clearTimeout(swapT);
+  const n = cur + dir; if (closing || n < 0 || n >= GALLERY.length) return;
+  cur = n; home = nearest(n); hideTile(n);
+  clearTimeout(swapT);
   if (calm) { spin.a = spin.to = 0; fillView(); paint(); return; }
   info.classList.add('off');
   fly.getAnimations().forEach(a => a.cancel());

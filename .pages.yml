@@ -416,8 +416,8 @@ content:
         fields:
           - { name: zh, label: "中文", type: text }
           - { name: en, label: "英文", type: text }
-      - name: galView
-        label: "作品集｜翻轉按鈕"
+      - name: galPause
+        label: "作品集｜暫停按鈕（報讀用）"
         type: object
         fields:
           - { name: zh, label: "中文", type: string }

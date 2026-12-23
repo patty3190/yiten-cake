@@ -147,24 +147,18 @@
 <section id="gallery" class="gallery">
   <div class="wrap">
     <div class="g-head reveal">
-      <h2 class="plain gal-h" data-i18n="galKicker">作品集</h2>
-      <p class="sub" data-i18n="galSub">每一顆都是為某個人、某一天做的。左右滑動看看，點照片會翻轉出來。</p>
+      <div>
+        <h2 class="plain gal-h" data-i18n="galKicker">作品集</h2>
+        <p class="sub" data-i18n="galSub">每一顆都是為某個人、某一天做的。點照片會翻轉出來。</p>
+      </div>
+      <div class="g-nav">
+        <button type="button" class="round" id="gPrev" aria-label="Previous">‹</button>
+        <button type="button" class="round pause" id="gPause" aria-pressed="false" aria-label="暫停" data-i18n-label="galPause"></button>
+        <button type="button" class="round" id="gNext" aria-label="Next">›</button>
+      </div>
     </div>
   </div>
-  <div class="rail">
-    <div class="track" id="track" tabindex="0" role="group" aria-label="作品集" data-i18n-label="galKicker"></div>
-  </div>
-  <div class="wrap g-foot">
-    <div class="g-now">
-      <small id="gCount"></small>
-      <b id="gName"></b>
-    </div>
-    <div class="g-nav">
-      <button type="button" class="round" id="gPrev" aria-label="Previous">‹</button>
-      <button type="button" class="round" id="gNext" aria-label="Next">›</button>
-      <button type="button" class="btn ghost" id="gOpen" data-i18n="galView">翻出來看</button>
-    </div>
-  </div>
+  <div class="track" id="track"><div class="row" id="row"></div></div>
 </section>
 
 <section id="send" class="send">
@@ -205,8 +199,6 @@
     <div class="cv-stage" id="cvStage">
       <div class="cv-fly" id="cvFly">
         <div class="cv-swing" id="cvSwing">
-          <svg class="hook" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M50 14L4 60M50 14L96 60" vector-effect="non-scaling-stroke"/></svg>
-          <i class="hook-ring" aria-hidden="true"></i>
           <div class="cv-card" id="cvCard">
             <div class="cv-face"><img id="cvImg" alt="" draggable="false"></div>
             <div class="cv-face cv-back" aria-hidden="true"><img src="images/logo.jpg" alt="" draggable="false"><span id="cvBackName"></span></div>

@@ -181,12 +181,8 @@
     "en": "Gallery"
   },
   "galSub": {
-    "zh": "每一顆都是為某個人、某一天做的。左右滑動看看，點照片會翻轉出來。",
-    "en": "Each one was made for someone, for one special day. Swipe along the rail and tap a photo to flip it out."
-  },
-  "galView": {
-    "zh": "翻出來看",
-    "en": "Flip it out"
+    "zh": "每一顆都是為某個人、某一天做的。點照片會翻轉出來。",
+    "en": "Each one was made for someone, for one special day. Tap a photo to flip it out."
   },
   "galTurn": {
     "zh": "拖曳或點一下照片，可以轉到背面。",
@@ -195,6 +191,10 @@
   "galBack": {
     "zh": "回到作品集",
     "en": "Back to gallery"
+  },
+  "galPause": {
+    "zh": "暫停自動展示",
+    "en": "Pause the slideshow"
   },
   "sendTitle": {
     "zh": "把你的搭配傳給菲菲",
