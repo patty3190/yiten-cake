@@ -149,15 +149,16 @@
     <div class="g-head reveal">
       <div>
         <h2 class="plain gal-h" data-i18n="galKicker">作品集</h2>
-        <p class="sub" data-i18n="galSub">每一顆都是為某個人、某一天做的。點照片可以放大看。</p>
+        <p class="sub" data-i18n="galSub">每一顆都是為某個人、某一天做的。</p>
       </div>
       <div class="g-nav">
         <button type="button" class="round" id="gPrev" aria-label="Previous">‹</button>
+        <button type="button" class="round pause" id="gPause" aria-pressed="false" aria-label="暫停" data-i18n-label="galPause"></button>
         <button type="button" class="round" id="gNext" aria-label="Next">›</button>
       </div>
     </div>
-    <div class="track" id="track" tabindex="0"></div>
   </div>
+  <div class="track" id="track"><div class="row" id="row"></div></div>
 </section>
 
 <section id="send" class="send">
@@ -193,10 +194,32 @@
   <p class="copy">© <span id="yr"></span> 憶點甜 Low-sugar desserts shop</p>
 </footer>
 
-<div class="lightbox" id="lightbox" hidden>
-  <button type="button" class="round close" id="lbClose" aria-label="Close">×</button>
-  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
-</div>
+<dialog class="cake-view" id="cakeView" aria-labelledby="cvName">
+  <div class="cv-in">
+    <div class="cv-stage" id="cvStage">
+      <div class="cv-fly" id="cvFly">
+        <div class="cv-swing" id="cvSwing">
+          <div class="cv-card" id="cvCard">
+            <div class="cv-face"><img id="cvImg" alt="" draggable="false"></div>
+            <div class="cv-face cv-back" aria-hidden="true"><img src="images/logo.jpg" alt="" draggable="false"><span id="cvBackName"></span></div>
+          </div>
+          <span class="cv-tag" id="cvTag" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+    <div class="cv-info" id="cvInfo">
+      <h3 id="cvName" aria-live="polite"></h3>
+      <p data-i18n="galTurn">拖曳或點一下照片，可以轉到背面。</p>
+      <a class="btn" href="https://line.me/R/ti/p/@hhr1639h" target="_blank" rel="noopener" data-i18n="lineAsk">LINE 詢價</a>
+      <div class="cv-nav">
+        <button type="button" class="round" id="cvPrev" aria-label="Previous">‹</button>
+        <span id="cvCount"></span>
+        <button type="button" class="round" id="cvNext" aria-label="Next">›</button>
+      </div>
+    </div>
+  </div>
+  <button type="button" class="cv-close" id="cvClose" data-i18n="galBack">回到作品集</button>
+</dialog>
 
 <a class="float-line" href="https://line.me/R/ti/p/@hhr1639h" target="_blank" rel="noopener" aria-label="LINE">LINE</a>
 

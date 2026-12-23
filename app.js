@@ -130,6 +130,7 @@ function applyLang(){
   document.querySelectorAll('[data-lines]').forEach(el => { const v = tx(el.dataset.lines); if (v) el.innerHTML = v.split(/\s*[｜|]\s*/).filter(Boolean).map(x => `<span>${esc(x)}</span>`).join(''); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = tx(el.dataset.i18nPh));
   document.querySelectorAll('[data-i18n-alt]').forEach(el => el.alt = tx(el.dataset.i18nAlt));
+  document.querySelectorAll('[data-i18n-label]').forEach(el => el.setAttribute('aria-label', tx(el.dataset.i18nLabel)));
   $('#langBtn').textContent = lang === 'zh' ? 'EN' : '中文';
   document.title = lang === 'zh' ? '憶點甜 Low-sugar desserts shop｜設計我的蛋糕' : 'Yi Dian Tian · Low-sugar desserts shop | Design my cake';
   if (SITE.heroImage) $('#heroImg').src = imgPath(SITE.heroImage);
@@ -142,28 +143,260 @@ $('#langBtn').addEventListener('click', () => {
   applyLang();
 });
 
-/* ---------- 作品集 ---------- */
+/* ---------- 作品集：照片由右往左慢慢展示，點了會翻轉飛出來 ---------- */
+const track = $('#track'), row = $('#row'), view = $('#cakeView');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const canHover = matchMedia('(hover: hover)').matches;   // 手機點過後 :hover 會殘留，不能當作滑鼠停留
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const pad2 = n => String(n).padStart(2, '0');
+const DRIFT = 38;           // 自動展示的速度（每秒幾像素）
+const REST = 1500;          // 手動滑動後，停多久再繼續（毫秒）
+
+const ratios = {};          // 每張照片的寬高比，載入後才知道
+let pos = 0, pace = 0, lastT = 0, restUntil = 0, glide = null;
+let hovering = false, touching = false, onScreen = false, paused = false, tabbing = false;
+
+const tiles = i => [...row.querySelectorAll(`.tile[data-i="${i}"]`)];
+const loopW = () => { const t = tiles(0); return t.length > 1 ? t[1].offsetLeft - t[0].offsetLeft : 0; };
+const setPos = p => {
+  const w = loopW();
+  if (w) { while (p >= w * 2) { p -= w; if (glide) { glide.from -= w; glide.to -= w; } } while (p < w * .5) { p += w; if (glide) { glide.from += w; glide.to += w; } } }
+  pos = p; track.scrollLeft = Math.floor(p);
+  row.style.transform = `translate3d(${(Math.floor(p) - p).toFixed(3)}px,0,0)`;
+};
+
+/* 照片排三輪，才能無限循環；只有中間那輪給鍵盤和螢幕閱讀器使用 */
 function renderGallery(){
-  $('#track').innerHTML = GALLERY.map((g, i) => `<button type="button" class="tile" data-i="${i}"><img src="${esc(imgPath(g.image))}" alt="${esc(ttl(g))}" loading="lazy"><span>${esc(ttl(g))}</span></button>`).join('');
+  const first = !row.children.length;
+  row.innerHTML = [0, 1, 2].map(k => GALLERY.map((g, i) => `<button type="button" class="tile" data-i="${i}"${k === 1 ? '' : ' tabindex="-1" aria-hidden="true"'}><span class="pic" style="--ar:${ratios[g.image] || .8}"><img src="${esc(imgPath(g.image))}" alt="" loading="lazy" draggable="false"></span><span class="cap">${esc(ttl(g))}</span></button>`).join('')).join('');
+  if (!GALLERY.length) return;
+  setPos(first ? loopW() : pos);
+  if (view.open) fillView();
 }
-const track = $('#track');
-const step = () => (track.querySelector('.tile')?.offsetWidth || 280) + 18;
-$('#gPrev').addEventListener('click', () => track.scrollBy({left:-step(), behavior:'smooth'}));
-$('#gNext').addEventListener('click', () => track.scrollBy({left:step(), behavior:'smooth'}));
+/* 照片載入後依原圖比例顯示，不裁切；同時修正位置，畫面不會跳 */
+row.addEventListener('load', e => {
+  const im = e.target, tile = im.closest('.tile'), g = tile && GALLERY[+tile.dataset.i];
+  if (!g || !im.naturalWidth || ratios[g.image]) return;
+  const mark = [...row.children].find(t => t.offsetLeft + t.offsetWidth > pos), before = mark ? mark.offsetLeft : 0;
+  ratios[g.image] = im.naturalWidth / im.naturalHeight;
+  tiles(tile.dataset.i).forEach(t => t.querySelector('.pic').style.setProperty('--ar', ratios[g.image]));
+  const shift = mark ? mark.offsetLeft - before : 0;
+  if (shift) { if (glide) { glide.from += shift; glide.to += shift; } if (drag) drag.left += shift; setPos(pos + shift); }
+}, true);
+
+const ease = t => 1 - Math.pow(1 - t, 3);
+function frame(t){
+  const dt = clamp((t - lastT) / 1000, 0, .05); lastT = t;
+  if (onScreen && !view.open && GALLERY.length) {
+    if (!drag && Math.abs(track.scrollLeft - Math.floor(pos)) > 1.5) {   // 使用者自己在滑
+      pos = track.scrollLeft; glide = null; pace = 0; restUntil = t + REST;
+    }
+    if (glide) {
+      const k = clamp((t - glide.t) / 650, 0, 1), g = glide;
+      setPos(g.from + (g.to - g.from) * ease(k));
+      if (k === 1) { glide = null; restUntil = t + REST; }
+    } else if (!touching && !drag) {
+      const go = !calm && !paused && !hovering && t > restUntil && !(tabbing && track.contains(document.activeElement));
+      pace += ((go ? DRIFT : 0) - pace) * Math.min(1, dt * 4);
+      if (pace > .5) setPos(pos + pace * dt);
+    }
+  }
+  if (onScreen) requestAnimationFrame(frame);
+}
+new IntersectionObserver(es => {
+  const on = es[es.length - 1].isIntersecting;
+  if (on) track.classList.add('in');
+  if (on && !onScreen) { onScreen = true; lastT = performance.now(); requestAnimationFrame(frame); }
+  onScreen = on;
+}, {threshold:.05}).observe(track);
+
+function nudge(dir){
+  const from = glide ? glide.to : pos, edge = parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0;
+  const xs = [...row.children].map(t => t.offsetLeft - edge);
+  const to = dir > 0 ? xs.find(x => x > from + 4) : xs.filter(x => x < from - 4).pop();
+  if (to == null) return;
+  if (calm) return setPos(to);
+  glide = {from:pos, to, t:performance.now()}; pace = 0;
+}
+$('#gPrev').addEventListener('click', () => nudge(-1));
+$('#gNext').addEventListener('click', () => nudge(1));
+$('#gPause').hidden = calm;
+$('#gPause').addEventListener('click', e => { paused = !paused; restUntil = 0; e.currentTarget.setAttribute('aria-pressed', paused); });
 track.addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({left:step(), behavior:'smooth'}); }
-  if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({left:-step(), behavior:'smooth'}); }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); nudge(e.key === 'ArrowRight' ? 1 : -1); }
 });
+/* 用 Tab 鍵逐張看的時候先停住 */
+addEventListener('keydown', e => { if (e.key === 'Tab') tabbing = true; }, true);
+addEventListener('pointerdown', () => { tabbing = false; }, true);
+track.addEventListener('pointerenter', e => { if (canHover && e.pointerType === 'mouse') hovering = true; });
+track.addEventListener('pointerleave', () => { hovering = false; });
+track.addEventListener('touchstart', () => { touching = true; glide = null; pace = 0; }, {passive:true});
+['touchend', 'touchcancel'].forEach(n => track.addEventListener(n, () => { touching = false; restUntil = performance.now() + REST; }, {passive:true}));
+
+/* 滑鼠拖曳（手機用原生滑動） */
+let drag = null, dragged = false;
+track.addEventListener('pointerdown', e => {
+  dragged = false;
+  if (e.pointerType !== 'mouse' || e.button) return;
+  glide = null; drag = {x:e.clientX, left:pos, last:e.clientX, t:e.timeStamp, v:0};
+});
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (Math.abs(dx) > 6) { dragged = true; track.classList.add('drag'); }
+  if (!dragged) return;
+  drag.v = drag.v * .6 + (e.clientX - drag.last) / Math.max(1, e.timeStamp - drag.t) * 400;
+  drag.last = e.clientX; drag.t = e.timeStamp;
+  const want = drag.left - dx; setPos(want); drag.left += pos - want;
+});
+const endDrag = () => {
+  if (!drag) return;
+  const v = drag.v; drag = null; track.classList.remove('drag');
+  if (dragged && !calm) glide = {from:pos, to:pos - clamp(v, -1800, 1800) * .25, t:performance.now()};
+};
+addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
 track.addEventListener('click', e => {
-  const tile = e.target.closest('.tile'); if (!tile) return;
-  const g = GALLERY[+tile.dataset.i];
-  $('#lbImg').src = imgPath(g.image); $('#lbImg').alt = ttl(g); $('#lbCap').textContent = ttl(g);
-  $('#lightbox').hidden = false; $('#lbClose').focus();
+  const tile = e.target.closest('.tile');
+  if (dragged) { dragged = false; return; }
+  if (tile) openView(+tile.dataset.i, tile);
 });
-const closeLb = () => { $('#lightbox').hidden = true; };
-$('#lbClose').addEventListener('click', closeLb);
-$('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLb(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+/* ---------- 翻轉出來的大圖 ---------- */
+const fly = $('#cvFly'), swing = $('#cvSwing'), card = $('#cvCard'), info = $('#cvInfo'), tag = $('#cvTag');
+let cur = 0, home = null, closing = false, swapT, spinOn = false, spinT = 0;
+const spin = {a:0, v:0, to:0, z:0, zv:0, held:false};
+
+function fillView(){
+  const g = GALLERY[cur]; if (!g) return;
+  const im = $('#cvImg'), thumb = home.querySelector('img');
+  const ratio = el => { if (el.naturalWidth) card.style.setProperty('--ar', el.naturalWidth / el.naturalHeight); };
+  im.onload = () => ratio(im);
+  if (im.getAttribute('src') !== imgPath(g.image)) im.src = imgPath(g.image);
+  ratio(thumb);
+  im.alt = ttl(g);
+  $('#cvName').textContent = $('#cvBackName').textContent = ttl(g);
+  $('#cvCount').textContent = `${pad2(cur + 1)} / ${pad2(GALLERY.length)}`;
+  tag.textContent = pad2(cur + 1);
+  $('#cvPrev').disabled = cur === 0; $('#cvNext').disabled = cur === GALLERY.length - 1;
+}
+function paint(){
+  card.style.transform = `perspective(1400px) rotateY(${spin.a.toFixed(2)}deg)`;
+  swing.style.transform = `rotate(${spin.z.toFixed(2)}deg)`;
+  tag.style.transform = `rotate(${(8 - spin.z * 1.8 - spin.zv * .06).toFixed(2)}deg)`;
+}
+function spinWake(){
+  if (calm) { spin.a = spin.to; spin.z = 0; paint(); return; }
+  if (!spinOn) { spinOn = true; spinT = performance.now(); requestAnimationFrame(spinFrame); }
+}
+function spinFrame(t){
+  const dt = clamp((t - spinT) / 1000, .001, .034); spinT = t;
+  if (!spin.held) { spin.v += ((spin.to - spin.a) * 34 - spin.v * 8.4) * dt; spin.a += spin.v * dt; }
+  spin.zv += (-spin.z * 60 - spin.zv * 3.4) * dt; spin.z += spin.zv * dt;
+  paint();
+  if (spin.held || Math.abs(spin.v) > .3 || Math.abs(spin.to - spin.a) > .1 || Math.abs(spin.zv) > .2 || Math.abs(spin.z) > .05) requestAnimationFrame(spinFrame);
+  else spinOn = false;
+}
+/* 這張照片在展示列上的位置：取離畫面中央最近的那一份 */
+function nearest(i){
+  const mid = pos + track.clientWidth / 2;
+  return tiles(i).sort((a, b) => Math.abs(a.offsetLeft + a.offsetWidth / 2 - mid) - Math.abs(b.offsetLeft + b.offsetWidth / 2 - mid))[0];
+}
+const hideTile = i => row.querySelectorAll('.tile').forEach(t => t.classList.toggle('gone', +t.dataset.i === i));
+/* 從展示列上那張照片的位置，算出大圖的起點 */
+function fromTile(){
+  const a = home.querySelector('.pic').getBoundingClientRect(), s = fly.getBoundingClientRect();
+  return `translate(${a.left + a.width / 2 - s.left - s.width / 2}px,${a.top + a.height / 2 - s.top - s.height / 2}px) scale(${a.height / card.offsetHeight})`;
+}
+function openView(i, tile){
+  if (view.open || !GALLERY[i]) return;
+  cur = i; home = tile || nearest(i); closing = false; glide = null; pace = 0;
+  fillView();
+  view.classList.remove('closing');
+  view.showModal();
+  document.documentElement.style.overflow = 'hidden';
+  $('#cvClose').focus({preventScroll:true});
+  spin.a = 0; spin.v = 0; spin.to = calm ? 0 : 360; spin.z = 0; spin.zv = 70;
+  fly.getAnimations().forEach(a => a.cancel());
+  if (!calm) {
+    const from = fromTile();
+    fly.animate([{transform:from}, {transform:'none'}], {duration:850, easing:'cubic-bezier(.2,.85,.25,1)'});
+    info.classList.add('off'); setTimeout(() => info.classList.remove('off'), 380);
+  }
+  hideTile(i);
+  paint(); spinWake();
+}
+function closeView(){
+  if (!view.open || closing) return;
+  closing = true; clearTimeout(swapT);
+  const done = () => {
+    view.close(); view.classList.remove('closing'); info.classList.remove('off');
+    document.documentElement.style.overflow = '';
+    hideTile(-1);
+    fly.getAnimations().forEach(a => a.cancel());
+    hovering = canHover && track.matches(':hover'); restUntil = performance.now() + REST;
+    (tiles(cur)[1] || home).focus({preventScroll:true});
+  };
+  home = nearest(cur);
+  const l = home.offsetLeft - pos;
+  if (l < 0 || l + home.offsetWidth > track.clientWidth) { setPos(home.offsetLeft - (track.clientWidth - home.offsetWidth) / 2); home = nearest(cur); }
+  if (calm) return done();
+  spin.to = Math.round(spin.a / 360) * 360 - 360;
+  info.classList.add('off'); view.classList.add('closing');
+  const a = fly.animate([{transform:'none', opacity:1}, {transform:fromTile(), opacity:1}], {duration:620, easing:'cubic-bezier(.5,0,.2,1)', fill:'forwards'});
+  a.onfinish = done;
+}
+function stepView(dir){
+  const n = cur + dir; if (closing || n < 0 || n >= GALLERY.length) return;
+  cur = n; home = nearest(n); hideTile(n);
+  clearTimeout(swapT);
+  if (calm) { spin.a = spin.to = 0; fillView(); paint(); return; }
+  info.classList.add('off');
+  fly.getAnimations().forEach(a => a.cancel());
+  spin.zv = dir * 90; spinWake();
+  const off = -dir * (innerWidth * .6);
+  fly.animate([{transform:'none', opacity:1}, {transform:`translateX(${off}px)`, opacity:0}], {duration:240, easing:'cubic-bezier(.5,0,.9,.5)', fill:'forwards'});
+  swapT = setTimeout(() => {
+    fly.getAnimations().forEach(a => a.cancel());
+    fillView();
+    spin.a = dir * 200; spin.v = 0; spin.to = 0; spin.z = -dir * 12; spin.zv = 0;
+    paint(); spinWake();
+    fly.animate([{transform:`translateX(${-off}px)`, opacity:0}, {transform:'none', opacity:1}], {duration:650, easing:'cubic-bezier(.2,.85,.25,1)'});
+    info.classList.remove('off');
+  }, 240);
+}
+$('#cvPrev').addEventListener('click', () => stepView(-1));
+$('#cvNext').addEventListener('click', () => stepView(1));
+$('#cvClose').addEventListener('click', closeView);
+view.addEventListener('cancel', e => { e.preventDefault(); closeView(); });
+view.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.preventDefault(); closeView(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); stepView(-1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); stepView(1); }
+});
+
+/* 拖曳轉動；輕點翻面 */
+let grab = null;
+card.addEventListener('pointerdown', e => {
+  if (closing || e.button) return;
+  grab = {x:e.clientX, x0:e.clientX, t:e.timeStamp, v:0};
+  card.setPointerCapture(e.pointerId); spin.held = true; spin.v = 0; spinWake();
+});
+card.addEventListener('pointermove', e => {
+  if (!grab) return;
+  const dx = e.clientX - grab.x, dt = Math.max(1, e.timeStamp - grab.t);
+  grab.v = grab.v * .6 + (dx * .6 / dt * 1000) * .4; grab.x = e.clientX; grab.t = e.timeStamp;
+  spin.a += dx * .6; spin.zv -= dx * .5;
+});
+const letGo = e => {
+  if (!grab) return;
+  const tap = Math.abs(e.clientX - grab.x0) < 6 && e.type === 'pointerup';
+  spin.held = false;
+  if (tap) { spin.to = Math.round(spin.a / 180) * 180 + 180; spin.zv += 40; }
+  else { spin.v = clamp(grab.v, -900, 900); spin.to = Math.round((spin.a + spin.v * .18) / 180) * 180; }
+  grab = null; spinWake();
+};
+card.addEventListener('pointerup', letGo); card.addEventListener('pointercancel', letGo);
+view.addEventListener('click', e => { if (e.target === view || e.target.classList.contains('cv-in') || e.target === $('#cvStage')) closeView(); });
 
 /* ---------- 小動畫 ---------- */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

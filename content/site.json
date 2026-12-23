@@ -181,8 +181,20 @@
     "en": "Gallery"
   },
   "galSub": {
-    "zh": "每一顆都是為某個人、某一天做的。點照片可以放大看。",
-    "en": "Each one was made for someone, for one special day. Tap a photo to see it larger."
+    "zh": "每一顆都是為某個人、某一天做的。",
+    "en": "Each one was made for someone, for one special day."
+  },
+  "galTurn": {
+    "zh": "拖曳或點一下照片，可以轉到背面。",
+    "en": "Drag or tap the photo to turn it over."
+  },
+  "galBack": {
+    "zh": "回到作品集",
+    "en": "Back to gallery"
+  },
+  "galPause": {
+    "zh": "暫停自動展示",
+    "en": "Pause the slideshow"
   },
   "sendTitle": {
     "zh": "把你的搭配傳給菲菲",
