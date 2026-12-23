@@ -422,6 +422,24 @@ content:
         fields:
           - { name: zh, label: "中文", type: text }
           - { name: en, label: "英文", type: text }
+      - name: galPause
+        label: "作品集｜暫停按鈕（報讀用）"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: galTurn
+        label: "作品集｜翻轉提示"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: galBack
+        label: "作品集｜返回按鈕"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
       - name: sendTitle
         label: "詢價區｜標題"
         type: object
