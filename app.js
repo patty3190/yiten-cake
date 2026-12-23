@@ -130,6 +130,7 @@ function applyLang(){
   document.querySelectorAll('[data-lines]').forEach(el => { const v = tx(el.dataset.lines); if (v) el.innerHTML = v.split(/\s*[｜|]\s*/).filter(Boolean).map(x => `<span>${esc(x)}</span>`).join(''); });
   document.querySelectorAll('[data-i18n-ph]').forEach(el => el.placeholder = tx(el.dataset.i18nPh));
   document.querySelectorAll('[data-i18n-alt]').forEach(el => el.alt = tx(el.dataset.i18nAlt));
+  document.querySelectorAll('[data-i18n-label]').forEach(el => el.setAttribute('aria-label', tx(el.dataset.i18nLabel)));
   $('#langBtn').textContent = lang === 'zh' ? 'EN' : '中文';
   document.title = lang === 'zh' ? '憶點甜 Low-sugar desserts shop｜設計我的蛋糕' : 'Yi Dian Tian · Low-sugar desserts shop | Design my cake';
   if (SITE.heroImage) $('#heroImg').src = imgPath(SITE.heroImage);
@@ -142,28 +143,264 @@ $('#langBtn').addEventListener('click', () => {
   applyLang();
 });
 
-/* ---------- 作品集 ---------- */
+/* ---------- 作品集：照片掛在吊桿上，滑動時會晃，點了會翻轉飛出來 ---------- */
+const track = $('#track'), view = $('#cakeView');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const pad2 = n => String(n).padStart(2, '0');
+const START = 3;            // 一開始停在第幾張（從 0 算）
+const SIDE = 60;            // 兩側照片側身的角度
+
+let rail = [];              // 每張照片的動畫狀態
+let pitch = 160, cardW = 280, now = -1;
+let lastX = 0, speed = 0, lastT = 0, running = false;
+
 function renderGallery(){
-  $('#track').innerHTML = GALLERY.map((g, i) => `<button type="button" class="tile" data-i="${i}"><img src="${esc(imgPath(g.image))}" alt="${esc(ttl(g))}" loading="lazy"><span>${esc(ttl(g))}</span></button>`).join('');
+  const x = track.scrollLeft, first = !rail.length;
+  track.innerHTML = GALLERY.map((g, i) => `<div class="slot"><button type="button" class="tile" tabindex="-1" data-i="${i}" aria-label="${esc(ttl(g))}"><svg class="hook" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true"><path d="M50 14L4 60M50 14L96 60" vector-effect="non-scaling-stroke"/></svg><i class="hook-ring"></i><span class="pic"><img src="${esc(imgPath(g.image))}" alt="" loading="lazy" draggable="false"></span></button></div>`).join('');
+  rail = [...track.querySelectorAll('.tile')].map((el, i) => ({el, ang:0, swing:0, vel:0, hover:0, over:false, k:70 + (i * 37 % 40)}));
+  now = -1;
+  measure();
+  if (first) track.scrollLeft = lastX = pitch * Math.min(START, Math.max(0, rail.length - 1));
+  else track.scrollLeft = lastX = x;
+  wake();
+  if (view.open) fillView();
 }
-const track = $('#track');
-const step = () => (track.querySelector('.tile')?.offsetWidth || 280) + 18;
-$('#gPrev').addEventListener('click', () => track.scrollBy({left:-step(), behavior:'smooth'}));
-$('#gNext').addEventListener('click', () => track.scrollBy({left:step(), behavior:'smooth'}));
+function measure(){
+  const s = track.querySelector('.slot'); if (!s) return;
+  pitch = s.getBoundingClientRect().width; cardW = rail[0].el.offsetWidth;
+}
+const focusIndex = () => clamp(Math.round(track.scrollLeft / pitch), 0, Math.max(0, rail.length - 1));
+const goTo = (i, smooth = true) => track.scrollTo({left: clamp(i, 0, rail.length - 1) * pitch, behavior: smooth && !calm ? 'smooth' : 'instant'});
+
+/* ---------- 吊桿 ---------- */
+function wake(){ if (!running) { running = true; lastT = performance.now(); requestAnimationFrame(frame); } }
+function frame(t){
+  const dt = clamp((t - lastT) / 1000, .001, .034); lastT = t;
+  const x = track.scrollLeft, v = (x - lastX) / dt; lastX = x;
+  speed += (v - speed) * Math.min(1, dt * 14);
+  const f = x / pitch, push = calm ? 0 : clamp(-speed * .013, -20, 20);
+  let busy = Math.abs(speed) > 2;
+  rail.forEach((r, i) => {
+    const d = i - f;
+    if (!calm) {
+      r.vel += ((push - r.swing) * r.k - r.vel * 4.2) * dt;
+      r.swing += r.vel * dt;
+      r.hover += ((r.over ? 1 : 0) - r.hover) * Math.min(1, dt * 10);
+      if (Math.abs(r.vel) > .15 || Math.abs(r.swing) > .05 || Math.abs(r.hover - (r.over ? 1 : 0)) > .01) busy = true;
+    }
+    const c = clamp(d, -1, 1), turn = Math.sin(c * Math.PI / 2);
+    r.ang = turn * SIDE * (1 - r.hover * .45);
+    const far = Math.abs(d);
+    r.el.style.transform = `translateX(${(c * cardW * .3).toFixed(1)}px) perspective(2000px) rotateZ(${r.swing.toFixed(2)}deg) rotateY(${r.ang.toFixed(2)}deg) skewX(${(-r.vel * .03).toFixed(2)}deg)`;
+    r.el.parentNode.style.zIndex = 100 - Math.round(far * 2);
+    r.el.style.setProperty('--sh', (clamp(far, 0, 1) * .28 * (1 - r.hover)).toFixed(2));
+  });
+  const n = focusIndex();
+  if (n !== now && GALLERY[n]) {
+    now = n;
+    $('#gCount').textContent = `${pad2(n + 1)} / ${pad2(rail.length)}`;
+    const b = $('#gName'); b.textContent = ttl(GALLERY[n]);
+    b.classList.remove('swap'); void b.offsetWidth; b.classList.add('swap');
+    $('#gPrev').disabled = n === 0; $('#gNext').disabled = n === rail.length - 1;
+  }
+  if (busy) requestAnimationFrame(frame); else running = false;
+}
+track.addEventListener('scroll', wake, {passive:true});
+addEventListener('resize', () => { const i = Math.max(0, now); measure(); goTo(i, false); wake(); });
+
+let aim = null, aimT;
+function nudge(dir){
+  aim = clamp((aim ?? focusIndex()) + dir, 0, rail.length - 1);
+  clearTimeout(aimT); aimT = setTimeout(() => aim = null, 600);
+  goTo(aim);
+}
+$('#gPrev').addEventListener('click', () => nudge(-1));
+$('#gNext').addEventListener('click', () => nudge(1));
+$('#gOpen').addEventListener('click', () => openView(focusIndex()));
 track.addEventListener('keydown', e => {
-  if (e.key === 'ArrowRight') { e.preventDefault(); track.scrollBy({left:step(), behavior:'smooth'}); }
-  if (e.key === 'ArrowLeft') { e.preventDefault(); track.scrollBy({left:-step(), behavior:'smooth'}); }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); nudge(e.key === 'ArrowRight' ? 1 : -1); }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target === track) { e.preventDefault(); openView(focusIndex()); }
 });
+const setOver = (e, on) => {
+  const tile = e.target.closest?.('.tile'); if (!tile || e.pointerType !== 'mouse' || tile.contains(e.relatedTarget)) return;
+  const r = rail[+tile.dataset.i]; if (!r) return;
+  r.over = on; if (on && !calm) r.vel += (e.movementX >= 0 ? -1 : 1) * 38;
+  wake();
+};
+track.addEventListener('pointerover', e => setOver(e, true));
+track.addEventListener('pointerout', e => setOver(e, false));
+
+/* 滑鼠拖曳（手機用原生滑動） */
+let drag = null, dragged = false, settle;
+track.addEventListener('pointerdown', e => {
+  dragged = false;
+  if (e.pointerType !== 'mouse' || e.button) return;
+  drag = {x:e.clientX, left:track.scrollLeft};
+});
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  const dx = e.clientX - drag.x;
+  if (!dragged && Math.abs(dx) > 6) { dragged = true; clearTimeout(settle); track.classList.add('drag'); }
+  if (dragged) track.scrollTo({left:drag.left - dx, behavior:'instant'});
+});
+const endDrag = () => {
+  if (!drag) return; drag = null;
+  if (!dragged) return;
+  goTo(Math.round((track.scrollLeft + speed * .22) / pitch));
+  settle = setTimeout(() => track.classList.remove('drag'), 700);
+};
+addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
 track.addEventListener('click', e => {
-  const tile = e.target.closest('.tile'); if (!tile) return;
-  const g = GALLERY[+tile.dataset.i];
-  $('#lbImg').src = imgPath(g.image); $('#lbImg').alt = ttl(g); $('#lbCap').textContent = ttl(g);
-  $('#lightbox').hidden = false; $('#lbClose').focus();
+  const tile = e.target.closest('.tile');
+  if (dragged) { dragged = false; return; }
+  if (tile) openView(+tile.dataset.i);
 });
-const closeLb = () => { $('#lightbox').hidden = true; };
-$('#lbClose').addEventListener('click', closeLb);
-$('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') closeLb(); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+
+/* 第一次看到作品集時，整排照片滑進來 */
+if (!calm) new IntersectionObserver((es, o) => {
+  if (!es[0].isIntersecting || !rail.length) return;
+  o.disconnect();
+  if (Math.abs(track.scrollLeft - START * pitch) > 2) return;
+  rail.forEach((r, i) => { r.vel = -130 - (i * 53 % 60); });
+  wake();
+}, {threshold:.5}).observe(track);
+
+/* ---------- 翻轉出來的大圖 ---------- */
+const fly = $('#cvFly'), swing = $('#cvSwing'), card = $('#cvCard'), info = $('#cvInfo'), tag = $('#cvTag');
+let cur = 0, closing = false, swapT, spinOn = false, spinT = 0;
+const spin = {a:0, v:0, to:0, z:0, zv:0, held:false};
+
+function fillView(){
+  const g = GALLERY[cur]; if (!g) return;
+  const im = $('#cvImg'), thumb = rail[cur].el.querySelector('img');
+  const ratio = el => { if (el.naturalWidth) card.style.setProperty('--ar', el.naturalWidth / el.naturalHeight); };
+  im.onload = () => ratio(im);
+  if (im.getAttribute('src') !== imgPath(g.image)) im.src = imgPath(g.image);
+  ratio(thumb);
+  im.alt = ttl(g);
+  $('#cvName').textContent = $('#cvBackName').textContent = ttl(g);
+  $('#cvCount').textContent = `${pad2(cur + 1)} / ${pad2(rail.length)}`;
+  tag.textContent = pad2(cur + 1);
+  $('#cvPrev').disabled = cur === 0; $('#cvNext').disabled = cur === rail.length - 1;
+}
+function paint(){
+  card.style.transform = `perspective(1400px) rotateY(${spin.a.toFixed(2)}deg)`;
+  swing.style.transform = `rotate(${spin.z.toFixed(2)}deg)`;
+  tag.style.transform = `rotate(${(8 - spin.z * 1.8 - spin.zv * .06).toFixed(2)}deg)`;
+}
+function spinWake(){
+  if (calm) { spin.a = spin.to; spin.z = 0; paint(); return; }
+  if (!spinOn) { spinOn = true; spinT = performance.now(); requestAnimationFrame(spinFrame); }
+}
+function spinFrame(t){
+  const dt = clamp((t - spinT) / 1000, .001, .034); spinT = t;
+  if (!spin.held) { spin.v += ((spin.to - spin.a) * 34 - spin.v * 8.4) * dt; spin.a += spin.v * dt; }
+  spin.zv += (-spin.z * 60 - spin.zv * 3.4) * dt; spin.z += spin.zv * dt;
+  paint();
+  if (spin.held || Math.abs(spin.v) > .3 || Math.abs(spin.to - spin.a) > .1 || Math.abs(spin.zv) > .2 || Math.abs(spin.z) > .05) requestAnimationFrame(spinFrame);
+  else spinOn = false;
+}
+/* 從吊桿上那張照片的位置，算出大圖的起點 */
+function fromTile(){
+  const a = rail[cur].el.querySelector('.pic').getBoundingClientRect();
+  const s = fly.getBoundingClientRect(), h = card.offsetHeight;
+  const cx = s.left + s.width / 2, cy = s.top + 58 + h / 2, k = rail[cur].el.querySelector('.pic').offsetHeight / h;
+  return `translate(${a.left + a.width / 2 - cx}px,${a.top + a.height / 2 - cy - (1 - k) * 29}px) scale(${k})`;
+}
+function openView(i){
+  if (view.open || !GALLERY[i]) return;
+  cur = i; closing = false;
+  fillView();
+  view.classList.remove('closing');
+  view.showModal();
+  document.documentElement.style.overflow = 'hidden';
+  $('#cvClose').focus({preventScroll:true});
+  const r = rail[i];
+  spin.a = calm ? 0 : r.ang; spin.v = 0; spin.to = calm ? 0 : 360; spin.z = r.swing; spin.zv = 70;
+  fly.getAnimations().forEach(a => a.cancel());
+  if (!calm) {
+    const from = fromTile();
+    fly.animate([{transform:from}, {transform:'none'}], {duration:850, easing:'cubic-bezier(.2,.85,.25,1)'});
+    info.classList.add('off'); setTimeout(() => info.classList.remove('off'), 380);
+  }
+  r.el.classList.add('gone');
+  paint(); spinWake();
+  goTo(i);
+}
+function closeView(){
+  if (!view.open || closing) return;
+  closing = true; clearTimeout(swapT);
+  const r = rail[cur];
+  const done = () => {
+    view.close(); view.classList.remove('closing'); info.classList.remove('off');
+    document.documentElement.style.overflow = '';
+    rail.forEach(x => x.el.classList.remove('gone'));
+    fly.getAnimations().forEach(a => a.cancel());
+    r.over = false; if (!calm) r.vel = 90;
+    track.focus({preventScroll:true}); wake();
+  };
+  if (calm) return done();
+  goTo(cur, false); wake();
+  spin.to = Math.round(spin.a / 360) * 360 - 360;
+  info.classList.add('off'); view.classList.add('closing');
+  const a = fly.animate([{transform:'none', opacity:1}, {transform:fromTile(), opacity:1}], {duration:620, easing:'cubic-bezier(.5,0,.2,1)', fill:'forwards'});
+  a.onfinish = done;
+}
+function stepView(dir){
+  const n = cur + dir; if (closing || n < 0 || n >= rail.length) return;
+  rail[cur].el.classList.remove('gone');
+  cur = n;
+  rail[cur].el.classList.add('gone');
+  goTo(cur); clearTimeout(swapT);
+  if (calm) { spin.a = spin.to = 0; fillView(); paint(); return; }
+  info.classList.add('off');
+  fly.getAnimations().forEach(a => a.cancel());
+  spin.zv = dir * 90; spinWake();
+  const off = -dir * (innerWidth * .6);
+  fly.animate([{transform:'none', opacity:1}, {transform:`translateX(${off}px)`, opacity:0}], {duration:240, easing:'cubic-bezier(.5,0,.9,.5)', fill:'forwards'});
+  swapT = setTimeout(() => {
+    fly.getAnimations().forEach(a => a.cancel());
+    fillView();
+    spin.a = dir * 200; spin.v = 0; spin.to = 0; spin.z = -dir * 12; spin.zv = 0;
+    paint(); spinWake();
+    fly.animate([{transform:`translateX(${-off}px)`, opacity:0}, {transform:'none', opacity:1}], {duration:650, easing:'cubic-bezier(.2,.85,.25,1)'});
+    info.classList.remove('off');
+  }, 240);
+}
+$('#cvPrev').addEventListener('click', () => stepView(-1));
+$('#cvNext').addEventListener('click', () => stepView(1));
+$('#cvClose').addEventListener('click', closeView);
+view.addEventListener('cancel', e => { e.preventDefault(); closeView(); });
+view.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { e.preventDefault(); closeView(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); stepView(-1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); stepView(1); }
+});
+
+/* 拖曳轉動；輕點翻面 */
+let grab = null;
+card.addEventListener('pointerdown', e => {
+  if (closing || e.button) return;
+  grab = {x:e.clientX, x0:e.clientX, t:e.timeStamp, v:0};
+  card.setPointerCapture(e.pointerId); spin.held = true; spin.v = 0; spinWake();
+});
+card.addEventListener('pointermove', e => {
+  if (!grab) return;
+  const dx = e.clientX - grab.x, dt = Math.max(1, e.timeStamp - grab.t);
+  grab.v = grab.v * .6 + (dx * .6 / dt * 1000) * .4; grab.x = e.clientX; grab.t = e.timeStamp;
+  spin.a += dx * .6; spin.zv -= dx * .5;
+});
+const letGo = e => {
+  if (!grab) return;
+  const tap = Math.abs(e.clientX - grab.x0) < 6 && e.type === 'pointerup';
+  spin.held = false;
+  if (tap) { spin.to = Math.round(spin.a / 180) * 180 + 180; spin.zv += 40; }
+  else { spin.v = clamp(grab.v, -900, 900); spin.to = Math.round((spin.a + spin.v * .18) / 180) * 180; }
+  grab = null; spinWake();
+};
+card.addEventListener('pointerup', letGo); card.addEventListener('pointercancel', letGo);
+view.addEventListener('click', e => { if (e.target === view || e.target.classList.contains('cv-in') || e.target === $('#cvStage')) closeView(); });
 
 /* ---------- 小動畫 ---------- */
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
