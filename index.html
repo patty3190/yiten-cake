@@ -32,7 +32,8 @@
   <div class="wrap hero-in">
     <div class="hero-text reveal">
       <p class="kicker" data-i18n="heroKicker">客製蛋糕圖文選單</p>
-      <h1 data-i18n="heroTitle">設計我的蛋糕</h1>
+      <h1 id="heroTitle">設計我的蛋糕</h1>
+      <svg class="piping" viewBox="0 0 300 26" aria-hidden="true"><path pathLength="1" d="M4 12q12 18 24 0t24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0 24 0"/></svg>
       <p class="lead" data-i18n="heroLead">從送給誰開始，挑喜歡的造型、口味和配色，搭出屬於這一天的慶祝蛋糕。</p>
       <div class="hero-btns">
         <a href="#step1" class="btn" data-i18n="heroBtn">從慶祝對象開始</a>
@@ -40,8 +41,9 @@
       </div>
     </div>
     <figure class="hero-photo reveal">
-      <img id="heroImg" src="images/gallery/cake-1814.jpg" alt="粉玫瑰珍珠燭台蛋糕" data-i18n-alt="cap0">
-      <figcaption data-i18n="heroCap">憶點甜實拍作品・粉玫瑰珍珠燭台蛋糕</figcaption>
+      <img class="on" src="images/gallery/cake-1814.jpg" alt="粉玫瑰珍珠燭台蛋糕">
+      <img alt="" aria-hidden="true">
+      <figcaption id="heroCap">憶點甜實拍作品・粉玫瑰珍珠燭台蛋糕</figcaption>
     </figure>
   </div>
 </section>
@@ -220,6 +222,8 @@
   </div>
   <button type="button" class="cv-close" id="cvClose" data-i18n="galBack">回到作品集</button>
 </dialog>
+
+<a class="my-cake" id="myCake" href="#send" aria-label="看我的蛋糕搭配" tabindex="-1"></a>
 
 <a class="float-line" href="https://line.me/R/ti/p/@hhr1639h" target="_blank" rel="noopener" aria-label="LINE">LINE</a>
 

@@ -188,6 +188,12 @@ content:
         fields:
           - { name: zh, label: "中文", type: string }
           - { name: en, label: "英文", type: string }
+      - name: myCake
+        label: "設計蛋糕｜小蛋糕按鈕（報讀用）"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
       - name: heroCap
         label: "首頁｜大圖說明"
         type: object
