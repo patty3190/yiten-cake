@@ -22,7 +22,7 @@ function renderGroups(){
     const g = box.dataset.group, sb = box.dataset.sub, list = (OPTS[g] || []).filter(o => !sb || (sb === 'season') === !!o.season);
     box.innerHTML = list.map(o => {
       const t = ttl(o), s = sub(o), id = esc(o.id), on = state[g].includes(o.id);
-      if (g === 'who') return `<button type="button" class="opt who" data-id="${id}" aria-pressed="${on}"><em aria-hidden="true">${esc(o.orn || '')}</em><b>${esc(t)}</b><span>${esc(s)}</span></button>`;
+      if (g === 'who') return `<button type="button" class="opt who" data-id="${id}" data-scene="${whoScene.key(o.id)}" aria-pressed="${on}"><span class="scene">${whoScene.svg(o.id)}</span><span class="txt"><em aria-hidden="true">${esc(o.orn || '')}</em><b>${esc(t)}</b><span>${esc(s)}</span></span></button>`;
       if (g === 'shape') return `<button type="button" class="opt card" data-id="${id}" aria-pressed="${on}"><div class="pic">${o.image ? `<img src="${esc(imgPath(o.image))}" alt="" loading="lazy">` : photoCakeSVG}</div><b>${esc(t)}</b><span>${esc(s)}</span></button>`;
       if (g === 'color') return `<button type="button" class="opt card" data-id="${id}" aria-pressed="${on}"><div class="pic">${colorCake(safeColor(o.second), safeColor(o.main))}</div><b>${esc(t)}</b><div class="dots">${[o.main, o.second].map(c=>`<i style="background:${safeColor(c)}"></i>`).join('')}</div><span>${esc(s)}</span></button>`;
       if (g === 'flavor') return `<button type="button" class="chip fruit" data-id="${id}" aria-pressed="${on}"><i style="--c:${safeColor(o.color)}"></i>${esc(t)}</button>`;
@@ -457,6 +457,17 @@ const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecti
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
 new IntersectionObserver(([en]) => { heroSeen = en.isIntersecting; heroQueue(); }).observe($('.hero-photo'));
+
+/* 送給誰的場景：捲出畫面就暫停；滑鼠移過時前後景有一點景深 */
+const whoBox = $('[data-group=who]');
+new IntersectionObserver(([en]) => whoBox.classList.toggle('live', en.isIntersecting)).observe(whoBox);
+if (!reduce && canHover) whoBox.addEventListener('pointermove', e => {
+  const c = e.target.closest('.who');
+  if (!c || e.pointerType !== 'mouse') return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty('--px', ((e.clientX - r.left) / r.width - .5).toFixed(3));
+  c.style.setProperty('--py', ((e.clientY - r.top) / r.height - .5).toFixed(3));
+});
 
 // 每一步捲到時，選項一個一個彈出來
 if (!reduce) {

@@ -168,22 +168,87 @@ select.field{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmln
   .sprinkles{display:none}
 }
 
-/* step 1：藝術感卡片 */
-.opt.who{overflow:hidden;padding:26px 24px 24px;border-color:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px rgba(142,59,88,.12)}
-.opt.who::before{content:"";position:absolute;right:-30px;bottom:-40px;width:150px;height:150px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.75),rgba(255,255,255,0) 70%);transition:transform .6s}
-.opt.who:hover::before{transform:scale(1.25) translate(-10px,-10px)}
-.opt.who:nth-child(1){background:linear-gradient(140deg,#fdeee9 0%,#f9dcd6 100%)}
-.opt.who:nth-child(2){background:linear-gradient(140deg,#fdf1e4 0%,#f8e0cc 100%)}
-.opt.who:nth-child(3){background:linear-gradient(140deg,#fbe9ef 0%,#f3d3df 100%)}
-.opt.who:nth-child(4){background:linear-gradient(140deg,#f3ecf7 0%,#e4d8ee 100%)}
-.opt.who em{display:block;font:italic 500 18px/1 "Cormorant Garamond",Georgia,serif;color:var(--wine);opacity:.65;letter-spacing:.04em;margin-bottom:10px;position:relative}
-.opt.who b{font:700 clamp(24px,4vw,30px)/1.25 "LXGW WenKai TC","Noto Serif TC",serif;letter-spacing:.06em;color:#5a2a3c;position:relative}
-.opt.who span{font-family:"LXGW WenKai TC","Noto Sans TC",serif;font-size:17px;letter-spacing:.08em;color:#7a5560;position:relative}
-.opt.who[aria-pressed=true]{border-color:var(--wine);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--wine),var(--shadow)}
-.opt.who:nth-child(1)[aria-pressed=true]{background:linear-gradient(140deg,#fdeee9 0%,#f9dcd6 100%)}
-.opt.who:nth-child(2)[aria-pressed=true]{background:linear-gradient(140deg,#fdf1e4 0%,#f8e0cc 100%)}
-.opt.who:nth-child(3)[aria-pressed=true]{background:linear-gradient(140deg,#fbe9ef 0%,#f3d3df 100%)}
-.opt.who:nth-child(4)[aria-pressed=true]{background:linear-gradient(140deg,#f3ecf7 0%,#e4d8ee 100%)}
+/* step 1：主題小場景卡片（插畫在 scenes.js） */
+.opt.who{--paper:#fff8f8;--tone:#a83a60;display:flex;flex-direction:column;overflow:hidden;padding:0;border:0;border-radius:26px;background:var(--paper);box-shadow:0 0 0 1px rgba(142,59,88,.12),0 14px 30px -20px rgba(142,59,88,.5);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s;-webkit-tap-highlight-color:transparent}
+.opt.who[data-scene=baby]{--paper:#fffaf6;--tone:#4c63a0}
+.opt.who[data-scene=kids]{--paper:#fffaf2;--tone:#a8541f}
+.opt.who[data-scene=elder]{--paper:#fdfaf0;--tone:#4e6d43}
+.opt.who .scene{display:block;aspect-ratio:320/210;overflow:hidden}
+.opt.who .scene svg{display:block;width:100%;height:100%}
+.opt.who .txt{display:block;flex:1;position:relative;margin-top:-2px;padding:10px 24px 24px;background:var(--paper);text-align:center}
+.opt.who em{display:block;font:italic 500 19px/1 "Cormorant Garamond",Georgia,serif;color:var(--tone);letter-spacing:.04em;margin-bottom:8px}
+.opt.who b{font:700 clamp(23px,4vw,30px)/1.25 "LXGW WenKai TC","Noto Serif TC",serif;letter-spacing:.06em;color:#5a2a3c;margin-bottom:4px}
+.opt.who .txt>span{display:block;font-family:"LXGW WenKai TC","Noto Sans TC",serif;font-size:17px;line-height:1.5;letter-spacing:.06em;color:#7a5560;text-wrap:balance}
+.opt.who[aria-pressed=true]{background:var(--paper);box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--wine),0 20px 36px -18px rgba(142,59,88,.6)}
+.opt.who[aria-pressed=true]::after{top:12px;width:34px;height:34px;font-size:18px;box-shadow:0 0 0 3px #fff}
+@media(max-width:520px){
+  .opt.who{border-radius:22px}
+  .opt.who .scene{aspect-ratio:1.32}
+  .opt.who .txt{padding:6px 10px 18px}
+  .opt.who[aria-pressed=true]::after{top:8px;right:8px;width:28px;height:28px;font-size:15px}
+  .opt.who em{font-size:17px;margin-bottom:6px}
+  .opt.who .txt>span{font-size:15px;letter-spacing:.02em}
+}
+
+/* 場景動畫：平常輕輕動，選到時點蠟燭、放彩花 */
+.who .ws-far,.who .ws-mid,.who .ws-near{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){
+  .opt.who:hover{transform:translateY(-6px)}
+  .opt.who:hover .ws-far{transform:translate(calc(var(--px,0)*-8px),calc(var(--py,0)*-6px))}
+  .opt.who:hover .ws-mid{transform:translate(calc(var(--px,0)*8px),calc(var(--py,0)*5px))}
+  .opt.who:hover .ws-near{transform:translate(calc(var(--px,0)*16px),0)}
+}
+.who .ws-lit{opacity:0;transform:scale(.2);transform-box:fill-box;transform-origin:50% 80%;transition:opacity .25s var(--d),transform .5s var(--d) cubic-bezier(.3,1.8,.5,1)}
+.who[aria-pressed=true] .ws-lit{opacity:1;transform:none}
+@media(hover:hover){.who:hover .ws-lit{opacity:1;transform:none}}
+.who .ws-flame,.who .ws-lid,.who .ws-head,.who .ws-bear,.who .ws-hop,.who .ws-eyes,.who .ws-bit,.who .ws-arm{transform-box:fill-box}
+.ws-flame{transform-origin:50% 100%;animation:wsFlame .9s ease-in-out infinite alternate}
+.ws-swing{animation:wsSwing 4.6s ease-in-out infinite alternate}
+.ws-twinkle{animation:wsTwinkle 3s ease-in-out infinite}
+.ws-drift{animation:wsDrift 7s ease-in-out infinite alternate}
+.ws-drift.b{animation-direction:alternate-reverse}
+.ws-bob{animation:wsBob 3.8s ease-in-out infinite alternate}
+.ws-rays{animation:wsSpin 80s linear infinite}
+.ws-flags{transform-origin:160px 0;animation:wsFlags 4s ease-in-out infinite alternate}
+.ws-beat{animation:wsBeat 3.2s ease-in-out infinite}
+.ws-fall{animation:wsFall 9s linear infinite}
+.ws-fizz{animation:wsFizz 1.8s linear infinite}
+.ws-head{transform-origin:50% 90%;animation:wsNod 5s ease-in-out infinite}
+.ws-eyes{transform-origin:50% 50%;animation:wsBlink 4.4s infinite}
+.ws-arm{transform-origin:75% 12%;transition:transform .45s cubic-bezier(.3,1.8,.5,1)}
+.ws-arm.r{transform-origin:25% 12%}
+.ws-lid{transform-origin:0 100%;transition:transform .55s cubic-bezier(.3,1.6,.5,1)}
+.ws-glass{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.ws-up{transition:transform .9s var(--d) cubic-bezier(.3,1.3,.5,1)}
+.ws-bear,.ws-hop{transform-origin:50% 100%}
+.who[aria-pressed=true] .ws-arm{transform:rotate(105deg)}
+.who[aria-pressed=true] .ws-arm.r{transform:rotate(-105deg)}
+.who[aria-pressed=true] .ws-lid{transform:translate(-5px,-9px) rotate(-17deg)}
+.who[aria-pressed=true] .ws-glass.l{transform:rotate(7deg)}
+.who[aria-pressed=true] .ws-glass.r{transform:rotate(-7deg)}
+.who[aria-pressed=true] .ws-up{transform:translateY(-16px)}
+.who[aria-pressed=true] .ws-bear,.who[aria-pressed=true] .ws-hop{animation:wsHop .8s .1s cubic-bezier(.3,.8,.4,1)}
+.who[aria-pressed=true] .ws-rays{animation-duration:26s}
+.who[aria-pressed=true] .ws-beat.fast{animation-duration:1.1s}
+.ws-lamp{transition:fill .5s}
+.who[aria-pressed=true] .ws-lamp{fill:#ee6352}
+.ws-bit{opacity:0;transform-origin:50% 50%}
+.who[aria-pressed=true] .ws-bit{animation:wsBurst 1.7s var(--d) cubic-bezier(.15,.8,.3,1) both}
+[data-group=who]:not(.live) .scene *{animation-play-state:paused!important}
+@keyframes wsFlame{from{transform:scale(1,.92) rotate(-4deg)}to{transform:scale(.92,1.1) rotate(4deg)}}
+@keyframes wsSwing{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes wsTwinkle{50%{opacity:.15}}
+@keyframes wsDrift{from{transform:translateX(-7px)}to{transform:translateX(9px)}}
+@keyframes wsBob{from{transform:translateY(4px)}to{transform:translateY(-6px)}}
+@keyframes wsSpin{to{transform:rotate(360deg)}}
+@keyframes wsFlags{from{transform:skewX(-2deg) scaleY(.94)}to{transform:skewX(2deg) scaleY(1.06)}}
+@keyframes wsBeat{0%,40%,100%{transform:none}12%{transform:scale(1.07)}24%{transform:scale(1)}32%{transform:scale(1.04)}}
+@keyframes wsFall{to{transform:translate(-26px,240px) rotate(20deg)}}
+@keyframes wsFizz{from{transform:none;opacity:1}to{transform:translateY(-19px);opacity:0}}
+@keyframes wsNod{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+@keyframes wsBlink{0%,93%,100%{transform:none}96%{transform:scaleY(.1)}}
+@keyframes wsHop{0%{transform:none}20%{transform:scale(1.06,.9)}50%{transform:translateY(-12px) scale(.97,1.05)}78%{transform:scale(1.04,.95)}100%{transform:none}}
+@keyframes wsBurst{0%{opacity:0;transform:scale(.2)}15%{opacity:1}65%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1)}}
 
 /* 作品集大標 */
 .gal-h{font:700 clamp(40px,7vw,64px)/1.1 "LXGW WenKai TC","Noto Sans TC",serif;letter-spacing:.12em;margin:0 0 10px;color:#fff}
