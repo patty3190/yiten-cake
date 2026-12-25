@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" class="cream">
+<html lang="zh-Hant" class="sticker">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>憶點甜 Low-sugar desserts shop</title>
-<meta name="claude:search" content="A bilingual (Traditional Chinese and English) website for a small low-sugar custom cake shop. Visitors pick who the cake is for, its style, flavour, size, colours and dietary needs, then copy a ready-made inquiry message and open the shop's LINE account. Includes a gallery of past cakes, a strawberry-milk pink look with dripping cream, and cakes that rise out of a cream sea.">
+<meta name="claude:search" content="A bilingual (Traditional Chinese and English) website for a small low-sugar custom cake shop. Visitors pick who the cake is for, its style, flavour, size, colours and dietary needs, then copy a ready-made inquiry message and open the shop's LINE account. Includes a gallery of past cakes, colourful sticker-style tiles for each step, a little train carrying real cakes, and lively animations.">
 <meta name="description" content="憶點甜 Low-sugar desserts shop・客製蛋糕圖文選單，挑選造型、口味、尺寸與配色，一鍵整理詢價格式傳到官方 LINE。">
 <link rel="icon" href="images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=LXGW+WenKai+TC:wght@400;700&family=Chiron+GoRound+TC:wght@500;700;800&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=LXGW+WenKai+TC:wght@400;700&family=Chiron+GoRound+TC:wght@500;700;800&family=LXGW+Marker+Gothic&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="cream.css">
+<link rel="stylesheet" href="sticker.css">
 </head>
 <body>
 
@@ -50,8 +50,8 @@
 </section>
 
 <section id="design" class="design">
-  <div class="drops" aria-hidden="true"><i style="left:12%;animation-delay:0.0s"></i><i style="left:31%;animation-delay:1.7s"></i><i style="left:58%;animation-delay:3.4s"></i><i style="left:83%;animation-delay:5.1s"></i></div>
   <div class="wrap narrow">
+    <div class="bstat" id="stampCard"><b data-i18n="stampTitle">我的蛋糕集點卡</b><span class="dotsx" aria-hidden="true"></span><span class="cnt" aria-live="polite"></span></div>
 
     <div class="step reveal" id="step1">
       <h2><span class="num">1</span><span data-i18n="s1">這顆蛋糕送給誰？</span></h2>
@@ -148,17 +148,16 @@
   </div>
 </section>
 
-<section id="gallery" class="gallery">
-  <div class="stage" id="sea" hidden>
-    <div class="sea-tx">
-      <h2 data-i18n="seaTitle">蛋糕，浮上來了</h2>
-      <p id="seaName"></p>
-      <button type="button" class="btn" id="seaGo" data-i18n="seaGo">翻過來看看</button>
-    </div>
-    <div class="sea-cake"><img alt=""></div>
-    <i class="splash" aria-hidden="true"></i>
-    <div class="sea-menu"></div>
+<section id="train" class="train" hidden>
+  <div class="tr-h">
+    <h2 data-i18n="trainTitle">每一個蛋糕都是一份祝福與期盼</h2>
+    <p data-i18n="trainLine1">在特別的日子裡製作一份蛋糕讓幸福延續</p>
+    <p data-i18n="trainLine2">來看看有沒有你心儀的蛋糕吧</p>
   </div>
+  <div class="tr"><div class="hill"></div><div class="hill near"></div><div class="tr-run"></div><div class="rail"></div></div>
+</section>
+
+<section id="gallery" class="gallery">
   <div class="wrap">
     <div class="g-head reveal">
       <div>
@@ -178,6 +177,7 @@
 <section id="send" class="send">
   <div class="wrap narrow">
     <div class="card-send reveal">
+      <div class="flap" aria-hidden="true"></div>
       <h2 class="plain big-h" data-i18n="sendTitle">把你的搭配傳給菲菲</h2>
       <p data-i18n="sendLead">點選喜歡的搭配，填寫取貨資訊，再複製整理好的需求傳到官方 LINE。有參考圖或需要避開的食材，也請一起告訴我。</p>
       <p class="sub small" data-i18n="sendNote">採預約客製，檔期與報價由官方 LINE 回覆確認。</p>
@@ -238,7 +238,7 @@
 <a class="float-line" href="https://line.me/R/ti/p/@hhr1639h" target="_blank" rel="noopener" aria-label="LINE">LINE</a>
 
 <script src="scenes.js"></script>
-<script src="cream.js"></script>
+<script src="sticker.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

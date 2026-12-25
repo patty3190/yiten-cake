@@ -5,12 +5,12 @@
 ## 檔案
 - `index.html` 頁面結構
 - `styles.css` 樣式與動畫
-- `cream.css`、`cream.js` 首頁大圖以下的「奶油海」外觀、小插畫，以及蛋糕浮出來的動畫
+- `sticker.css`、`sticker.js` 貼紙牆外觀、小插畫、集點卡和蛋糕小火車
 - `app.js` 選單選項、中英文字、作品集清單、詢價格式
 - `images/logo.jpg` Logo（從截圖裁切，建議換成原始高解析 Logo，檔名不變即可）
 - `images/cake-crown-feather.jpg` 首頁大圖（從截圖裁切，可換成原圖）
 - `images/gallery/` 作品集照片
-- `images/cut/` 去背的蛋糕照片（.webp），用在造型選項和「蛋糕浮上來」
+- `images/cut/` 去背的蛋糕照片（.webp），用在造型選項和蛋糕小火車
 
 ## 用後台編輯（Pages CMS）
 文字、選項、作品集都放在 `content/` 資料夾，後台設定在 `.pages.yml`。

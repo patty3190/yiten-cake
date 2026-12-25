@@ -320,12 +320,20 @@
     "zh": " 元",
     "en": " NT$"
   },
-  "seaTitle": {
-    "zh": "蛋糕，浮上來了",
-    "en": "Cakes, rising from the cream"
+  "stampTitle": {
+    "zh": "我的蛋糕集點卡",
+    "en": "My cake stamp card"
   },
-  "seaGo": {
-    "zh": "翻過來看看",
-    "en": "Take a closer look"
+  "trainTitle": {
+    "zh": "每一個蛋糕都是一份祝福與期盼",
+    "en": "Every cake carries a blessing and a wish"
+  },
+  "trainLine1": {
+    "zh": "在特別的日子裡製作一份蛋糕讓幸福延續",
+    "en": "A cake made for a special day keeps the happiness going"
+  },
+  "trainLine2": {
+    "zh": "來看看有沒有你心儀的蛋糕吧",
+    "en": "Come and see if one of them is the cake for you"
   }
 }

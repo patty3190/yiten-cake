@@ -12,7 +12,8 @@
   {
     "image": "/images/gallery/cake-1815.jpg",
     "zh": "酷洛米城堡雙層蛋糕",
-    "en": "Kuromi castle two-tier cake"
+    "en": "Kuromi castle two-tier cake",
+    "cut": "/images/cut/cake-1815.webp"
   },
   {
     "image": "/images/gallery/cake-1816.jpg",
@@ -39,7 +40,8 @@
   {
     "image": "/images/gallery/cake-1820.jpg",
     "zh": "恐龍叢林探險蛋糕",
-    "en": "Dinosaur jungle adventure"
+    "en": "Dinosaur jungle adventure",
+    "cut": "/images/cut/cake-1820.webp"
   },
   {
     "image": "/images/gallery/cake-1821.jpg",
@@ -106,12 +108,14 @@
   {
     "image": "/images/gallery/cake-1833.jpg",
     "zh": "寶貝球水果蛋糕",
-    "en": "Poké Ball fruit cake"
+    "en": "Poké Ball fruit cake",
+    "cut": "/images/cut/cake-1833.webp"
   },
   {
     "image": "/images/gallery/cake-1786.jpg",
     "zh": "怪獸主題周歲蛋糕",
-    "en": "Monster-themed first birthday"
+    "en": "Monster-themed first birthday",
+    "cut": "/images/cut/cake-1786.webp"
   },
   {
     "image": "/images/gallery/cake-1781.jpg",
@@ -126,7 +130,8 @@
   {
     "image": "/images/gallery/cake-1772.jpg",
     "zh": "角色派對生日蛋糕",
-    "en": "Character party cake"
+    "en": "Character party cake",
+    "cut": "/images/cut/cake-1772.webp"
   },
   {
     "image": "/images/gallery/cake-1780.jpg",
@@ -142,7 +147,8 @@
   {
     "image": "/images/gallery/cake-1787.jpg",
     "zh": "賽車主題蛋糕",
-    "en": "Race car cake"
+    "en": "Race car cake",
+    "cut": "/images/cut/cake-1787.webp"
   },
   {
     "image": "/images/gallery/cake-1785.jpg",
@@ -152,7 +158,8 @@
   {
     "image": "/images/gallery/cake-1778.jpg",
     "zh": "聖誕花圈蛋糕",
-    "en": "Christmas wreath cake"
+    "en": "Christmas wreath cake",
+    "cut": "/images/cut/cake-1778.webp"
   },
   {
     "image": "/images/gallery/cake-1783.jpg",
@@ -163,6 +170,7 @@
   {
     "image": "/images/gallery/cake-1782.jpg",
     "zh": "Have a good day 水果蛋糕",
-    "en": "\"Have a good day\" fruit cake"
+    "en": "\"Have a good day\" fruit cake",
+    "cut": "/images/cut/cake-1782.webp"
   }
 ]
