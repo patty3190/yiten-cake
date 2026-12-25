@@ -417,12 +417,6 @@ content:
         fields:
           - { name: zh, label: "中文", type: text }
           - { name: en, label: "英文", type: text }
-      - name: stampTitle
-        label: "集點卡標題"
-        type: object
-        fields:
-          - { name: zh, label: "中文", type: string }
-          - { name: en, label: "英文", type: string }
       - name: trainTitle
         label: "蛋糕小火車｜標題"
         type: object

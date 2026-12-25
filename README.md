@@ -5,7 +5,7 @@
 ## 檔案
 - `index.html` 頁面結構
 - `styles.css` 樣式與動畫
-- `sticker.css`、`sticker.js` 貼紙牆外觀、小插畫、集點卡和蛋糕小火車
+- `sticker.css`、`sticker.js` 貼紙牆外觀、小插畫和蛋糕小火車
 - `app.js` 選單選項、中英文字、作品集清單、詢價格式
 - `images/logo.jpg` Logo（從截圖裁切，建議換成原始高解析 Logo，檔名不變即可）
 - `images/cake-crown-feather.jpg` 首頁大圖（從截圖裁切，可換成原圖）

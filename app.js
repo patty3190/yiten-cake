@@ -187,7 +187,7 @@ function applyLang(){
   $('#langBtn').textContent = lang === 'zh' ? 'EN' : '中文';
   document.title = lang === 'zh' ? '憶點甜 Low-sugar desserts shop｜設計我的蛋糕' : 'Yi Dian Tian · Low-sugar desserts shop | Design my cake';
   heroTitle(); heroLabel(); heroStart();
-  renderGroups(); renderGallery(); buildSummary(false); deco.count();
+  renderGroups(); renderGallery(); buildSummary(false);
   deco.render(GALLERY.map((g, i) => ({i, src:imgPath(g.cut), name:ttl(g)})).filter(c => c.src), i => openView(i));
 }
 $('#langBtn').addEventListener('click', () => {

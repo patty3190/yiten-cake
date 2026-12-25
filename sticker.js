@@ -1,4 +1,4 @@
-/* 貼紙牆的插畫、集點卡，和作品集上方的蛋糕小火車；樣式在 sticker.css。
+/* 貼紙牆的插畫，和作品集上方的蛋糕小火車；樣式在 sticker.css。
    火車上的蛋糕來自作品集裡有填「去背照片」的項目，由 app.js 傳進來。 */
 const deco = (() => {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -18,17 +18,6 @@ const steps = [...document.querySelectorAll('.step')];
 steps.forEach((s, i) => { const d = document.createElement('div'); d.className = 'deco'; d.innerHTML = sticker(ART[i % ART.length]); s.prepend(d); });
 
 
-/* ---------- 集點卡：選完一步就蓋一個小蛋糕 ---------- */
-const card = document.getElementById('stampCard');
-card.querySelector('.dotsx').innerHTML = steps.map((_, i) => `<i><svg viewBox="0 0 40 40"><path d="M8 20h24v12H8z" fill="#ff9db3"/><path d="M8 20h24v4q-4 5-8 0-4 5-8 0-4 5-8 0z" fill="#fffdf8"/><path d="M18.5 11h3v9h-3z" fill="#e2476b"/><path d="M20 4q4 4 0 7-4-3 0-7z" fill="#ffb03a"/></svg><em>${i + 1}</em></i>`).join('');
-function count(){
-  const on = steps.map(s => !!s.querySelector('[aria-pressed=true]'));
-  card.querySelectorAll('.dotsx i').forEach((d, i) => d.classList.toggle('on', on[i]));
-  card.querySelector('.cnt').textContent = `${on.filter(Boolean).length} / ${steps.length}`;
-}
-document.addEventListener('click', () => setTimeout(count));
-count();
-
 /* ---------- 蛋糕小火車 ---------- */
 const SPEED = 95;           // 每秒前進幾像素
 const train = document.getElementById('train'), run = train.querySelector('.tr-run');
@@ -47,5 +36,5 @@ function pace(){ if (run.scrollWidth) run.style.animationDuration = run.scrollWi
 addEventListener('resize', pace);
 run.addEventListener('click', e => { const b = e.target.closest('button.car'); if (b) open(+b.dataset.i); });
 new IntersectionObserver(([e]) => train.classList.toggle('live', e.isIntersecting)).observe(train);
-return {render, count};
+return {render};
 })();

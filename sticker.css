@@ -23,20 +23,12 @@ html.sticker .opt.size[data-id=other]::before{opacity:.45}
 .sticker .step [data-group=base] .chip[data-id=basque]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2056%22%3E%3Cpath%20d%3D%22M6%2024%2044%208q14%204%2014%2016z%22%20fill%3D%22%23fff3e2%22%2F%3E%3Cpath%20d%3D%22M6%2024H58V29H6z%22%20fill%3D%22%238a4a2b%22%2F%3E%3Cpath%20d%3D%22M6%2029H58V50H6z%22%20fill%3D%22%23ffe6a6%22%2F%3E%3Cpath%20d%3D%22M44%208q14%204%2014%2016H50q2-10-6-16z%22%20fill%3D%22%23ffdbe2%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23e2476b%22%2F%3E%3Cpath%20d%3D%22M42%204q3-4%206-2-2%204-6%202z%22%20fill%3D%22%235fae6e%22%2F%3E%3C%2Fsvg%3E")}
 .sticker .step [data-group=base] .chip[data-id=rec]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2056%22%3E%3Cpath%20d%3D%22M32%2050C4%2034%208%208%2024%2010q6%201%208%207%202-6%208-7c16-2%2020%2024-8%2040z%22%20fill%3D%22%23f0708b%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2226%22%20r%3D%222.6%22%20fill%3D%22%234a2430%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2226%22%20r%3D%222.6%22%20fill%3D%22%234a2430%22%2F%3E%3Cpath%20d%3D%22M27%2032q5%205%2010%200%22%20fill%3D%22none%22%20stroke%3D%22%234a2430%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
 
-/* ---------- 彩色格子、集點卡、信封 ---------- */
+/* ---------- 彩色格子、信封 ---------- */
 .sticker #design,.sticker #send,.sticker .foot{--wine:#33223a;--wine-d:#33223a;--pink:#ffe3ea;--blush:#fff;--line:transparent;--ink:#33223a;--muted:#5a4660;font-family:"Chiron GoRound TC","Noto Sans TC",sans-serif;color:var(--ink)}
 .sticker #design,.sticker #send,.sticker .foot{background:#fff6da linear-gradient(#f6e8bb 1.5px,transparent 0) 0 0/36px 36px;background-image:linear-gradient(#f6e8bb 1.5px,transparent 0),linear-gradient(90deg,#f6e8bb 1.5px,transparent 0)}
 .sticker #design{padding:54px 0 70px}
 .sticker #design h2,.sticker #send h2{font-family:"LXGW Marker Gothic","Chiron GoRound TC",sans-serif;font-weight:400}
 .sticker #design .narrow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;max-width:1200px}
-.sticker .bstat{grid-column:1/-1;display:flex;align-items:center;gap:12px 22px;flex-wrap:wrap;background:#33223a;color:#fff;border-radius:30px;padding:14px 26px;font-size:18px}
-.sticker .bstat .cnt{margin-left:auto;font-weight:800;font-size:22px}
-.sticker .dotsx{display:flex;gap:8px;flex-wrap:wrap}
-.sticker .dotsx i{position:relative;width:42px;height:42px;border-radius:50%;border:2px dashed #b9a5c4;display:grid;place-items:center;font-style:normal}
-.sticker .dotsx em{font-style:normal;font-weight:700;font-size:15px;color:#d9cbe0}
-.sticker .dotsx svg{position:absolute;inset:-4px;opacity:0;transform:scale(2.4) rotate(-30deg);transition:transform .35s cubic-bezier(.4,0,.6,1),opacity .15s}
-.sticker .dotsx .on{border-style:solid;border-color:#fff;background:#fff}.sticker .dotsx .on em{opacity:0}
-.sticker .dotsx .on svg{opacity:1;transform:none}
 .sticker .step{grid-column:1/-1;padding:30px clamp(18px,3vw,34px) 34px;border-radius:34px;background:var(--t);overflow:hidden}
 .sticker #step1{--t:#ffb8c9}.sticker #step2{--t:#a5dcf7}.sticker #step3{--t:#b4ebc8}.sticker #step4{--t:#ffd75e}.sticker #step5{--t:#ffab8e}.sticker #step6{--t:#d8c7ff}
 .sticker .deco{position:absolute;right:16px;top:12px;width:104px}
