@@ -1,0 +1,176 @@
+/* 貼紙牆：選蛋糕、詢價和頁尾的外觀，還有作品集上方的蛋糕小火車。
+   首頁大圖、作品集和基本排版在 styles.css，插畫和小火車的程式在 sticker.js。 */
+
+/* 版面與選項小圖 */
+html.sticker #design .narrow{max-width:1080px}
+html.sticker #send .narrow{max-width:900px}
+html.sticker .step{position:relative;border:0}
+html.sticker .deco{display:block}
+html.sticker [data-group=base]{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+html.sticker [data-group=base] .chip{height:auto;padding:16px 8px 14px;border-radius:24px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:18px}
+html.sticker [data-group=base] .chip::before{content:"";width:72px;height:63px;background:center/contain no-repeat;transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
+html.sticker [data-group=base] .chip:hover::before,html.sticker [data-group=base] .chip[aria-pressed=true]::before{transform:translateY(-6px) scale(1.12)}
+html.sticker .opt.size{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-height:158px}
+html.sticker .opt.size::before{content:"";flex:none;width:calc(96px*var(--s,.6));aspect-ratio:96/62;margin-bottom:10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 62'%3E%3Cpath d='M8 26h80v26q-6 8-40 8T8 52z' fill='%23ff9db3'/%3E%3Cpath d='M8 26v10q7 10 14 1 7 12 14 1 6 12 13 1 7 12 14 0 6 10 12 0 7 8 13-3V26z' fill='%23fffdf6'/%3E%3Cellipse cx='48' cy='26' rx='40' ry='9' fill='%23fff'/%3E%3Ccircle cx='48' cy='18' r='8' fill='%23e2476b'/%3E%3Ccircle cx='28' cy='23' r='5' fill='%23e2476b'/%3E%3Ccircle cx='68' cy='23' r='5' fill='%23e2476b'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .4s cubic-bezier(.3,1.8,.5,1);transform-origin:50% 100%}
+html.sticker .opt.size:hover::before,html.sticker .opt.size[aria-pressed=true]::before{transform:scale(1.1,.94) translateY(-3px)}
+html.sticker .opt.size[data-id="4"]{--s:.42}html.sticker .opt.size[data-id="6"]{--s:.54}html.sticker .opt.size[data-id="8"]{--s:.67}html.sticker .opt.size[data-id="10"]{--s:.82}html.sticker .opt.size[data-id="12"]{--s:1}
+html.sticker .opt.size[data-id=other]::before{opacity:.45}
+@media(max-width:700px){html.sticker [data-group=base]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* 蛋糕體切片 */
+.sticker .step [data-group=base] .chip[data-id=chiffon]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2056%22%3E%3Cpath%20d%3D%22M6%2024%2044%208q14%204%2014%2016z%22%20fill%3D%22%23fff3e2%22%2F%3E%3Cpath%20d%3D%22M6%2024H58V34H6z%22%20fill%3D%22%23ffd98a%22%2F%3E%3Cpath%20d%3D%22M6%2034H58V39H6z%22%20fill%3D%22%23fff8ec%22%2F%3E%3Cpath%20d%3D%22M6%2039H58V50H6z%22%20fill%3D%22%23ffd98a%22%2F%3E%3Cpath%20d%3D%22M44%208q14%204%2014%2016H50q2-10-6-16z%22%20fill%3D%22%23ffdbe2%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23e2476b%22%2F%3E%3Cpath%20d%3D%22M42%204q3-4%206-2-2%204-6%202z%22%20fill%3D%22%235fae6e%22%2F%3E%3C%2Fsvg%3E")}
+.sticker .step [data-group=base] .chip[data-id=crepe]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2056%22%3E%3Cpath%20d%3D%22M6%2024%2044%208q14%204%2014%2016z%22%20fill%3D%22%23fff3e2%22%2F%3E%3Cpath%20d%3D%22M6%2024H58V28.5H6z%22%20fill%3D%22%23f0b860%22%2F%3E%3Cpath%20d%3D%22M6%2028.4H58V32.9H6z%22%20fill%3D%22%23fff3d6%22%2F%3E%3Cpath%20d%3D%22M6%2032.8H58V37.3H6z%22%20fill%3D%22%23f0b860%22%2F%3E%3Cpath%20d%3D%22M6%2037.2H58V41.7H6z%22%20fill%3D%22%23fff3d6%22%2F%3E%3Cpath%20d%3D%22M6%2041.6H58V46.1H6z%22%20fill%3D%22%23f0b860%22%2F%3E%3Cpath%20d%3D%22M6%2046H58V50.5H6z%22%20fill%3D%22%23fff3d6%22%2F%3E%3Cpath%20d%3D%22M44%208q14%204%2014%2016H50q2-10-6-16z%22%20fill%3D%22%23ffdbe2%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23e2476b%22%2F%3E%3Cpath%20d%3D%22M42%204q3-4%206-2-2%204-6%202z%22%20fill%3D%22%235fae6e%22%2F%3E%3C%2Fsvg%3E")}
+.sticker .step [data-group=base] .chip[data-id=basque]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2056%22%3E%3Cpath%20d%3D%22M6%2024%2044%208q14%204%2014%2016z%22%20fill%3D%22%23fff3e2%22%2F%3E%3Cpath%20d%3D%22M6%2024H58V29H6z%22%20fill%3D%22%238a4a2b%22%2F%3E%3Cpath%20d%3D%22M6%2029H58V50H6z%22%20fill%3D%22%23ffe6a6%22%2F%3E%3Cpath%20d%3D%22M44%208q14%204%2014%2016H50q2-10-6-16z%22%20fill%3D%22%23ffdbe2%22%2F%3E%3Ccircle%20cx%3D%2242%22%20cy%3D%2210%22%20r%3D%226%22%20fill%3D%22%23e2476b%22%2F%3E%3Cpath%20d%3D%22M42%204q3-4%206-2-2%204-6%202z%22%20fill%3D%22%235fae6e%22%2F%3E%3C%2Fsvg%3E")}
+.sticker .step [data-group=base] .chip[data-id=rec]::before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2056%22%3E%3Cpath%20d%3D%22M32%2050C4%2034%208%208%2024%2010q6%201%208%207%202-6%208-7c16-2%2020%2024-8%2040z%22%20fill%3D%22%23f0708b%22%2F%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2226%22%20r%3D%222.6%22%20fill%3D%22%234a2430%22%2F%3E%3Ccircle%20cx%3D%2240%22%20cy%3D%2226%22%20r%3D%222.6%22%20fill%3D%22%234a2430%22%2F%3E%3Cpath%20d%3D%22M27%2032q5%205%2010%200%22%20fill%3D%22none%22%20stroke%3D%22%234a2430%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E")}
+
+/* ---------- 彩色格子、信封 ---------- */
+.sticker #design,.sticker #send,.sticker .foot{--wine:#33223a;--wine-d:#33223a;--pink:#ffe3ea;--blush:#fff;--line:transparent;--ink:#33223a;--muted:#5a4660;font-family:"Chiron GoRound TC","Noto Sans TC",sans-serif;color:var(--ink)}
+.sticker #design,.sticker #send,.sticker .foot{background:#fff6da linear-gradient(#f6e8bb 1.5px,transparent 0) 0 0/36px 36px;background-image:linear-gradient(#f6e8bb 1.5px,transparent 0),linear-gradient(90deg,#f6e8bb 1.5px,transparent 0)}
+.sticker #design{padding:54px 0 70px}
+.sticker #design h2,.sticker #send h2{font-family:"LXGW Marker Gothic","Chiron GoRound TC",sans-serif;font-weight:400}
+.sticker #design .narrow{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:18px;max-width:1200px}
+.sticker .step{grid-column:1/-1;padding:30px clamp(18px,3vw,34px) 34px;border-radius:34px;background:var(--t);overflow:hidden}
+.sticker #step1{--t:#ffb8c9}.sticker #step2{--t:#a5dcf7}.sticker #step3{--t:#b4ebc8}.sticker #step4{--t:#ffd75e}.sticker #step5{--t:#ffab8e}.sticker #step6{--t:#d8c7ff}
+.sticker .deco{position:absolute;right:16px;top:12px;width:104px}
+.sticker .step h2{padding-right:104px;font-size:clamp(28px,3.4vw,38px);min-height:74px;align-items:center}
+.sticker #step6 h2{display:flex}
+.sticker .num{background:#33223a}
+.sticker .stk{transition:transform .4s cubic-bezier(.3,1.8,.5,1);transform-origin:50% 100%}
+.sticker .step:hover .stk{animation:bJelly .8s}
+.sticker .opt:not(.who),.sticker .chip,.sticker .panel{border-color:transparent;background-color:#fff}
+.sticker .chip.fruit{border-color:#eadff0}
+.sticker .opt.who{box-shadow:0 0 0 6px #fff}
+.sticker .opt.who[aria-pressed=true]{box-shadow:0 0 0 6px #33223a}
+.sticker .opt[aria-pressed=true]:not(.who){box-shadow:0 0 0 5px #33223a;border-color:transparent}
+.sticker .opt[aria-pressed=true]{animation:bStamp .45s cubic-bezier(.3,1.5,.5,1)}
+.sticker .chips.big .chip{background-color:#fff}
+.sticker .chip[aria-pressed=true],.sticker .chips.big .chip[aria-pressed=true]{background:#33223a;color:#fff}
+.sticker .opt[aria-pressed=true]::after{background:#e2476b;width:38px;height:38px;font-size:20px;box-shadow:0 0 0 4px #fff}
+.sticker .grid2{gap:20px}
+.sticker .fruit-card{background:#f2fbf4}
+/* 造型：去背照片（.webp）做成貼紙，一般照片照舊填滿 */
+.sticker .pic.cut{position:relative;background:#e4f5ff}
+.sticker .opt.card .pic.cut img{position:absolute;left:8%;top:7%;width:84%;height:84%;object-fit:contain;object-position:50% 100%;transition:transform .6s cubic-bezier(.3,1.5,.5,1)}
+.sticker .opt.card:hover .pic.cut img,.sticker .opt.card[aria-pressed=true] .pic.cut img{transform:translateY(-3%) scale(1.06)}
+.sticker .flap{display:block;height:92px;margin:calc(-1*clamp(24px,5vw,48px)) calc(-1*clamp(24px,5vw,48px)) 26px;background:#e2476b;clip-path:polygon(0 0,100% 0,54% 92%,50% 100%,46% 92%);border-radius:32px 32px 0 0;transform-origin:50% 0;animation:bFlap 5s ease-in-out infinite}
+.sticker .card-send{background:#fff;box-shadow:0 0 0 8px #ff9db3;overflow:hidden}
+.sticker .field,.sticker .summary{border-color:#d9cbe0;border-radius:18px}
+@media(min-width:900px){
+  .sticker #step1 .grid2{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .sticker [data-group=shape] .pic{aspect-ratio:1.35}
+  .sticker #step4{grid-column:span 5}.sticker #step5{grid-column:span 7}
+  .sticker #step4 h2{font-size:27px;gap:10px;padding-right:88px}.sticker #step4 .num{width:42px;height:42px;font-size:18px}.sticker #step4 .deco{width:88px}
+}
+@media(max-width:899px){
+  .sticker .deco{width:84px}.sticker .step h2{padding-right:78px}
+}
+/* ---------- 「送給誰」的小場景：動作加大，而且一直都在動 ---------- */
+.sticker .opt.who{--w:0s}
+.sticker .opt.who:nth-child(2){--w:-1.3s}.sticker .opt.who:nth-child(3){--w:-2.6s}.sticker .opt.who:nth-child(4){--w:-3.9s}
+.sticker .live .opt.who{animation:whoHop 5.2s var(--w) infinite}
+.sticker .live .opt.who[aria-pressed=true]{animation:bStamp .45s cubic-bezier(.3,1.5,.5,1)}
+.sticker .ws-lit{opacity:1;transform:none}
+.sticker .ws-flame{animation:whoFlame .55s ease-in-out infinite alternate}
+.sticker .ws-swing{animation:whoSwing 1.9s ease-in-out infinite alternate}
+.sticker .ws-twinkle{transform-box:fill-box;transform-origin:50% 50%;animation:whoTwinkle 1.5s ease-in-out infinite}
+.sticker .ws-drift{animation:whoDrift 3.4s ease-in-out infinite alternate}
+.sticker .ws-drift.b{animation-direction:alternate-reverse}
+.sticker .ws-bob{animation:whoBob 1.9s ease-in-out infinite alternate}
+.sticker .ws-rays{animation-duration:22s}
+.sticker .ws-flags{animation:whoFlags 1.5s ease-in-out infinite alternate}
+.sticker .ws-beat{animation:whoBeat 1.6s ease-in-out infinite}
+.sticker .ws-beat.fast{animation-duration:1.1s}
+.sticker .ws-fall{animation-duration:5s!important}
+.sticker .ws-fizz{animation-duration:1.1s}
+.sticker .ws-head{animation:whoNod 2.2s ease-in-out infinite}
+.sticker .ws-bear,.sticker .ws-hop{animation:whoJump 2.6s var(--w) infinite}
+.sticker .who:not([aria-pressed=true]) .ws-arm{animation:whoWave 2.6s var(--w) infinite}
+.sticker .who:not([aria-pressed=true]) .ws-arm.r{animation-name:whoWaveR}
+.sticker .who:not([aria-pressed=true]) .ws-lid{animation:whoLid 2.6s var(--w) infinite}
+.sticker .who:not([aria-pressed=true]) .ws-glass.l{animation:whoClink 2.6s var(--w) infinite}
+.sticker .who:not([aria-pressed=true]) .ws-glass.r{animation:whoClinkR 2.6s var(--w) infinite}
+.sticker .who:not([aria-pressed=true]) .ws-bit{animation:whoBurst 5.2s calc(var(--w) + var(--d)) cubic-bezier(.15,.8,.3,1) infinite}
+@keyframes whoHop{0%,14%,100%{transform:none}3%{transform:scale(1.03,.95)}7%{transform:translateY(-12px) scale(.98,1.03)}11%{transform:scale(1.02,.97)}}
+@keyframes whoFlame{from{transform:scale(1.05,.85) rotate(-9deg)}to{transform:scale(.88,1.25) rotate(9deg)}}
+@keyframes whoSwing{from{transform:rotate(-15deg)}to{transform:rotate(15deg)}}
+@keyframes whoTwinkle{50%{opacity:.1;transform:scale(2.2)}}
+@keyframes whoDrift{from{transform:translateX(-22px)}to{transform:translateX(24px)}}
+@keyframes whoBob{from{transform:translateY(9px) rotate(-3deg)}to{transform:translateY(-15px) rotate(3deg)}}
+@keyframes whoFlags{from{transform:skewX(-6deg) scaleY(.82)}to{transform:skewX(6deg) scaleY(1.18)}}
+@keyframes whoBeat{0%,45%,100%{transform:none}14%{transform:scale(1.17)}26%{transform:scale(.98)}35%{transform:scale(1.1)}}
+@keyframes whoNod{0%,100%{transform:rotate(-11deg)}50%{transform:rotate(12deg)}}
+@keyframes whoJump{0%,45%,100%{transform:none}8%{transform:scale(1.1,.84)}20%{transform:translateY(-22px) scale(.94,1.1)}32%{transform:scale(1.09,.88)}39%{transform:scale(.98,1.03)}}
+@keyframes whoWave{0%,45%,100%{transform:none}14%,30%{transform:rotate(112deg)}22%{transform:rotate(78deg)}}
+@keyframes whoWaveR{0%,45%,100%{transform:none}14%,30%{transform:rotate(-112deg)}22%{transform:rotate(-78deg)}}
+@keyframes whoLid{0%,45%,100%{transform:none}15%,28%{transform:translate(-8px,-20px) rotate(-26deg)}}
+@keyframes whoClink{0%,45%,100%{transform:none}16%,28%{transform:rotate(13deg)}22%{transform:rotate(5deg)}}
+@keyframes whoClinkR{0%,45%,100%{transform:none}16%,28%{transform:rotate(-13deg)}22%{transform:rotate(-5deg)}}
+@keyframes whoBurst{0%{opacity:0;transform:scale(.2)}5%{opacity:1}22%{opacity:1}36%,100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1.15)}}
+
+/* ---------- 蛋糕小火車 ---------- */
+.train{--ink:#33223a;position:relative;color:var(--ink);background:#b5e3fa;overflow:hidden;padding-top:clamp(44px,6vw,72px);font-family:"Chiron GoRound TC","Noto Sans TC",sans-serif}
+.train[hidden]{display:none}
+/* 插畫天空：由藍到粉黃的漸層、太陽、彩虹、熱氣球，兩層雲慢慢往左飄 */
+.sky{position:absolute;inset:0;overflow:hidden;background:linear-gradient(#84cdf5 0,#b5e3fa 34%,#e4f0fb 56%,#ffe9d2 76%,#ffcfd8 100%)}
+.sky svg{position:absolute;overflow:visible}
+.sky .sun{left:max(3%,calc(50% - 600px));top:44px;width:clamp(76px,11vw,150px)}
+.sky .ray{transform-origin:100px 100px;animation:wsSpin 40s linear infinite}
+.sky .bow{right:max(-60px,calc(50% - 760px));bottom:40px;width:clamp(300px,46vw,600px);opacity:.75}
+.sky .bal{width:clamp(54px,7.5vw,104px);animation:skyBob 4.5s ease-in-out infinite alternate}
+.sky .b1{right:max(5%,calc(50% - 560px));top:56px}
+.sky .b2{right:max(17%,calc(50% - 420px));top:200px;width:clamp(34px,4.4vw,60px);animation-duration:6s;animation-delay:-2s}
+.clouds{--w:1100px;position:absolute;left:0;top:20px;width:calc(100% + var(--w));height:360px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1100 360'%3E%3Cg transform='translate(60 40) scale(0.62)'%3E%3Cpath d='M20 78q-20 0-20-19t20-19q2-24 27-24 10-16 32-16 27 0 33 24 6-4 14-4 20 0 22 20 20 0 20 19t-20 19z' fill='%23fff6fb'/%3E%3Cpath d='M4 66q4 12 16 12h128q14 0 18-12-8 4-20 2-14 6-30 0-20 8-40 0-20 7-38 0-20 6-34-2z' fill='%23f6dcec'/%3E%3C/g%3E%3Cg transform='translate(420 170) scale(0.5)'%3E%3Cpath d='M20 78q-20 0-20-19t20-19q2-24 27-24 10-16 32-16 27 0 33 24 6-4 14-4 20 0 22 20 20 0 20 19t-20 19z' fill='%23fff6fb'/%3E%3Cpath d='M4 66q4 12 16 12h128q14 0 18-12-8 4-20 2-14 6-30 0-20 8-40 0-20 7-38 0-20 6-34-2z' fill='%23f6dcec'/%3E%3C/g%3E%3Cg transform='translate(700 20) scale(0.55)'%3E%3Cpath d='M20 78q-20 0-20-19t20-19q2-24 27-24 10-16 32-16 27 0 33 24 6-4 14-4 20 0 22 20 20 0 20 19t-20 19z' fill='%23fff6fb'/%3E%3Cpath d='M4 66q4 12 16 12h128q14 0 18-12-8 4-20 2-14 6-30 0-20 8-40 0-20 7-38 0-20 6-34-2z' fill='%23f6dcec'/%3E%3C/g%3E%3Cg transform='translate(910 210) scale(0.66)'%3E%3Cpath d='M20 78q-20 0-20-19t20-19q2-24 27-24 10-16 32-16 27 0 33 24 6-4 14-4 20 0 22 20 20 0 20 19t-20 19z' fill='%23fff6fb'/%3E%3Cpath d='M4 66q4 12 16 12h128q14 0 18-12-8 4-20 2-14 6-30 0-20 8-40 0-20 7-38 0-20 6-34-2z' fill='%23f6dcec'/%3E%3C/g%3E%3C/svg%3E") 0 0/var(--w) auto repeat-x;animation:skyDrift 90s linear infinite}
+.clouds.near{--w:1500px;top:auto;bottom:70px;height:460px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1500 460'%3E%3Cg transform='translate(90 250) scale(1.15)'%3E%3Cpath d='M20 78q-20 0-20-19t20-19q2-24 27-24 10-16 32-16 27 0 33 24 6-4 14-4 20 0 22 20 20 0 20 19t-20 19z' fill='%23fff'/%3E%3Cpath d='M4 66q4 12 16 12h128q14 0 18-12-8 4-20 2-14 6-30 0-20 8-40 0-20 7-38 0-20 6-34-2z' fill='%23dfeafb'/%3E%3C/g%3E%3Cg transform='translate(560 330) scale(0.9)'%3E%3Cpath d='M20 78q-20 0-20-19t20-19q2-24 27-24 10-16 32-16 27 0 33 24 6-4 14-4 20 0 22 20 20 0 20 19t-20 19z' fill='%23fff'/%3E%3Cpath d='M4 66q4 12 16 12h128q14 0 18-12-8 4-20 2-14 6-30 0-20 8-40 0-20 7-38 0-20 6-34-2z' fill='%23dfeafb'/%3E%3C/g%3E%3Cg transform='translate(980 215) scale(1.3)'%3E%3Cpath d='M20 78q-20 0-20-19t20-19q2-24 27-24 10-16 32-16 27 0 33 24 6-4 14-4 20 0 22 20 20 0 20 19t-20 19z' fill='%23fff'/%3E%3Cpath d='M4 66q4 12 16 12h128q14 0 18-12-8 4-20 2-14 6-30 0-20 8-40 0-20 7-38 0-20 6-34-2z' fill='%23dfeafb'/%3E%3C/g%3E%3Cg transform='translate(1290 20) scale(0.8)'%3E%3Cpath d='M20 78q-20 0-20-19t20-19q2-24 27-24 10-16 32-16 27 0 33 24 6-4 14-4 20 0 22 20 20 0 20 19t-20 19z' fill='%23fff'/%3E%3Cpath d='M4 66q4 12 16 12h128q14 0 18-12-8 4-20 2-14 6-30 0-20 8-40 0-20 7-38 0-20 6-34-2z' fill='%23dfeafb'/%3E%3C/g%3E%3C/svg%3E");animation-duration:60s}
+@keyframes skyDrift{to{transform:translateX(calc(var(--w)*-1))}}
+@keyframes skyBob{from{transform:translateY(8px) rotate(-3deg)}to{transform:translateY(-12px) rotate(3deg)}}
+@media(max-width:700px){.clouds{--w:760px}.clouds.near{--w:900px;height:276px;bottom:60px}.sky .sun{top:74px;left:8px;width:58px}.sky .b1{top:150px;right:8px;width:44px}.sky .b2{display:none}}
+.tr-h{position:relative;max-width:900px;margin:0 auto;padding:0 20px;text-align:center}
+.tr-h h2{display:block;font:400 clamp(22px,6.1vw,48px)/1.25 "LXGW Marker Gothic","Chiron GoRound TC",sans-serif;margin:0 0 14px;text-wrap:balance}
+.tr-h p{margin:0;font-size:clamp(17px,2vw,21px);font-weight:500;line-height:1.75;text-wrap:balance}
+.tr-h p{word-break:keep-all}
+.tr-h p+p{margin-top:.9em}
+.tr{position:relative;height:clamp(300px,38vw,430px);margin-top:10px}
+.hill{position:absolute;bottom:0;left:-400px;width:calc(100% + 400px);height:60%;background:radial-gradient(ellipse 260px 150px at 50% 100%,#9bdcbd 99%,transparent) 0 100%/400px 100% repeat-x;animation:cHill 40s linear infinite}
+.hill.near{height:44%;background:radial-gradient(ellipse 250px 100px at 50% 100%,#74c9a3 99%,transparent) 0 100%/400px 100% repeat-x;animation-duration:18s}
+.rail{position:absolute;left:0;right:0;bottom:0;height:34px;background:linear-gradient(#4a2430 0 6px,transparent 0),repeating-linear-gradient(90deg,#b97f4e 0 18px,transparent 18px 42px),#ffe7a8}
+.tr-run{--cw:clamp(170px,20vw,250px);position:absolute;left:0;bottom:33px;display:flex;width:max-content;animation:cRun 60s linear infinite}
+.tr-one{display:flex;align-items:flex-end;gap:12px;padding-right:clamp(120px,18vw,280px)}
+.car{flex:none;position:relative;width:var(--cw);padding:0;border:0;background:none;font:inherit;color:inherit;-webkit-tap-highlight-color:transparent;animation:cChug .5s calc(var(--i,0)*-.13s) ease-in-out infinite alternate}
+button.car{cursor:pointer}
+.car svg{display:block;width:100%;overflow:visible}
+.car img{position:relative;width:86%;height:calc(var(--cw)*.98);object-fit:contain;object-position:50% 100%;margin:0 auto -6px;transition:transform .35s cubic-bezier(.3,1.8,.5,1);transform-origin:50% 100%}
+@media(hover:hover){.car:hover img{transform:translateY(-8px) scale(1.06)}}
+.eng{width:calc(var(--cw)*1.12)}
+.wh{transform-box:view-box;animation:cSpin 1.6s linear infinite}
+.puff{position:absolute;left:14%;top:2%;width:34px;height:34px;border-radius:50%;background:#fff;animation:cPuff 2.4s ease-out infinite}
+.puff:nth-child(2){animation-delay:.8s}.puff:nth-child(3){animation-delay:1.6s}
+.train:not(.live) *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.tr{overflow-x:auto}.tr-one+.tr-one{display:none}}
+@keyframes bJelly{25%{transform:scale(1.07,.93)}50%{transform:scale(.95,1.06)}75%{transform:scale(1.02,.98)}}
+@keyframes bStamp{0%{transform:scale(1.08)}45%{transform:scale(.94)}100%{transform:none}}
+@keyframes bFlap{0%,70%,100%{transform:none}78%{transform:scaleY(.72)}86%{transform:scaleY(1.06)}}
+@keyframes cHill{to{transform:translateX(400px)}}
+@keyframes cRun{to{transform:translateX(-50%)}}
+@keyframes cChug{from{transform:none}to{transform:translateY(-4px)}}
+@keyframes cSpin{to{transform:rotate(-360deg)}}
+@keyframes cPuff{from{transform:scale(.3);opacity:.95}to{transform:translate(90px,-80px) scale(1.7);opacity:0}}
+/* 小插畫的動作 */
+.stk{display:block;width:100%;overflow:visible}
+.stk .edge{stroke:#fff;stroke-width:16;stroke-linejoin:round}
+.stk .mv{transform-box:fill-box;transform-origin:50% 100%}
+.stk .lid{animation:kLid 3.2s infinite}.stk .sway{animation:kSway 2.4s ease-in-out infinite alternate}.stk .stir{animation:kStir 1.8s ease-in-out infinite alternate}.stk .flame{animation:wsFlame .8s ease-in-out infinite alternate}
+@keyframes kLid{0%,60%,100%{transform:none}68%{transform:translateY(-14px) rotate(-8deg)}78%{transform:translateY(-10px) rotate(6deg)}86%{transform:none}}
+@keyframes kSway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes kStir{from{transform:translateX(-22px) rotate(-8deg)}to{transform:translateX(6px) rotate(10deg)}}
+/* 細節 */
+html,main{overflow-x:clip}
+html.sticker .step h2>span:last-child{text-wrap:balance}
+html.sticker .opt.size[data-id=other] b{font-size:clamp(16px,2vw,20px);white-space:nowrap;line-height:1.7}
+.sticker .panel .chip:not([aria-pressed=true]),.sticker .fruit-card .chip.fruit:not([aria-pressed=true]){background:#f4ecfb}
+.sticker #send .btn.ghost{border-color:#33223a}
+@media(max-width:560px){
+  html.sticker .step h2{font-size:25px;gap:10px;padding-right:74px}
+  html.sticker .num{width:42px;height:42px;font-size:18px}
+  html.sticker .deco{width:68px}
+  html.sticker .opt.size{padding-inline:4px}html.sticker .opt.size span{font-size:13px;white-space:nowrap}
+}

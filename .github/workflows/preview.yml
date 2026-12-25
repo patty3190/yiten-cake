@@ -1,0 +1,27 @@
+name: Deploy preview to Cloudflare Pages
+
+# PR 的內容放到 https://preview.yiten-cake.pages.dev ，不影響正式網站
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: preview
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    # 只有這個 repo 自己的分支才部署（fork 拿不到金鑰）
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy preview
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: 414a426f2fffbc0c26253c0d70879d71
+          command: pages deploy . --project-name=yiten-cake --branch=preview --commit-dirty=true

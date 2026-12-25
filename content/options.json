@@ -40,7 +40,7 @@
       "en": "Fruit wreath",
       "zhSub": "當季水果圍一圈",
       "enSub": "A ring of seasonal fruit",
-      "image": "/images/gallery/cake-1780.jpg"
+      "image": "/images/cut/cake-1782.webp"
     },
     {
       "id": "photo",
@@ -48,7 +48,7 @@
       "en": "Photo cake",
       "zhSub": "把相片放上蛋糕",
       "enSub": "Your photo on top",
-      "image": ""
+      "image": "/images/cut/cake-1823.webp"
     },
     {
       "id": "3d",
@@ -56,7 +56,7 @@
       "en": "3D design",
       "zhSub": "用公仔或翻糖點綴",
       "enSub": "Figures or fondant",
-      "image": "/images/gallery/cake-1781.jpg"
+      "image": "/images/cut/cake-1818.webp"
     }
   ],
   "shapeExtra": [

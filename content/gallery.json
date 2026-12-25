@@ -12,7 +12,8 @@
   {
     "image": "/images/gallery/cake-1815.jpg",
     "zh": "酷洛米城堡雙層蛋糕",
-    "en": "Kuromi castle two-tier cake"
+    "en": "Kuromi castle two-tier cake",
+    "cut": "/images/cut/cake-1815.webp"
   },
   {
     "image": "/images/gallery/cake-1816.jpg",
@@ -27,17 +28,20 @@
   {
     "image": "/images/gallery/cake-1818.jpg",
     "zh": "八十大壽賀壽蛋糕",
-    "en": "80th birthday longevity cake"
+    "en": "80th birthday longevity cake",
+    "cut": "/images/cut/cake-1818.webp"
   },
   {
     "image": "/images/gallery/cake-1819.jpg",
     "zh": "玫瑰馬卡龍「演出順利」蛋糕",
-    "en": "Rose & macaron \"great show\" cake"
+    "en": "Rose & macaron \"great show\" cake",
+    "cut": "/images/cut/cake-1819.webp"
   },
   {
     "image": "/images/gallery/cake-1820.jpg",
     "zh": "恐龍叢林探險蛋糕",
-    "en": "Dinosaur jungle adventure"
+    "en": "Dinosaur jungle adventure",
+    "cut": "/images/cut/cake-1820.webp"
   },
   {
     "image": "/images/gallery/cake-1821.jpg",
@@ -52,12 +56,14 @@
   {
     "image": "/images/gallery/cake-1823.jpg",
     "zh": "魔法少女藍色復古擠花",
-    "en": "Magical girl, blue vintage piping"
+    "en": "Magical girl, blue vintage piping",
+    "cut": "/images/cut/cake-1823.webp"
   },
   {
     "image": "/images/gallery/cake-1824.jpg",
     "zh": "手指餅乾水果蛋糕",
-    "en": "Ladyfinger fruit charlotte"
+    "en": "Ladyfinger fruit charlotte",
+    "cut": "/images/cut/cake-1824.webp"
   },
   {
     "image": "/images/gallery/cake-1825.jpg",
@@ -102,12 +108,14 @@
   {
     "image": "/images/gallery/cake-1833.jpg",
     "zh": "寶貝球水果蛋糕",
-    "en": "Poké Ball fruit cake"
+    "en": "Poké Ball fruit cake",
+    "cut": "/images/cut/cake-1833.webp"
   },
   {
     "image": "/images/gallery/cake-1786.jpg",
     "zh": "怪獸主題周歲蛋糕",
-    "en": "Monster-themed first birthday"
+    "en": "Monster-themed first birthday",
+    "cut": "/images/cut/cake-1786.webp"
   },
   {
     "image": "/images/gallery/cake-1781.jpg",
@@ -122,12 +130,14 @@
   {
     "image": "/images/gallery/cake-1772.jpg",
     "zh": "角色派對生日蛋糕",
-    "en": "Character party cake"
+    "en": "Character party cake",
+    "cut": "/images/cut/cake-1772.webp"
   },
   {
     "image": "/images/gallery/cake-1780.jpg",
     "zh": "水果花圈蛋糕",
-    "en": "Fruit wreath cake"
+    "en": "Fruit wreath cake",
+    "cut": "/images/cut/cake-1780.webp"
   },
   {
     "image": "/images/gallery/cake-1784.jpg",
@@ -137,7 +147,8 @@
   {
     "image": "/images/gallery/cake-1787.jpg",
     "zh": "賽車主題蛋糕",
-    "en": "Race car cake"
+    "en": "Race car cake",
+    "cut": "/images/cut/cake-1787.webp"
   },
   {
     "image": "/images/gallery/cake-1785.jpg",
@@ -147,16 +158,19 @@
   {
     "image": "/images/gallery/cake-1778.jpg",
     "zh": "聖誕花圈蛋糕",
-    "en": "Christmas wreath cake"
+    "en": "Christmas wreath cake",
+    "cut": "/images/cut/cake-1778.webp"
   },
   {
     "image": "/images/gallery/cake-1783.jpg",
     "zh": "紫芋藍莓手寫蛋糕",
-    "en": "Lilac & blueberry lettering"
+    "en": "Lilac & blueberry lettering",
+    "cut": "/images/cut/cake-1783.webp"
   },
   {
     "image": "/images/gallery/cake-1782.jpg",
     "zh": "Have a good day 水果蛋糕",
-    "en": "\"Have a good day\" fruit cake"
+    "en": "\"Have a good day\" fruit cake",
+    "cut": "/images/cut/cake-1782.webp"
   }
 ]
