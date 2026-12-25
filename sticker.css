@@ -108,9 +108,13 @@ html.sticker .opt.size[data-id=other]::before{opacity:.45}
 @keyframes whoBurst{0%{opacity:0;transform:scale(.2)}5%{opacity:1}22%{opacity:1}36%,100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(1.15)}}
 
 /* ---------- 蛋糕小火車 ---------- */
-.train{--ink:#33223a;color:var(--ink);background:#bfe6f5;overflow:hidden;padding-top:clamp(44px,6vw,72px);font-family:"Chiron GoRound TC","Noto Sans TC",sans-serif}
+.train{--ink:#33223a;position:relative;color:var(--ink);background:#a9d6f7;overflow:hidden;padding-top:clamp(44px,6vw,72px);font-family:"Chiron GoRound TC","Noto Sans TC",sans-serif}
 .train[hidden]{display:none}
-.tr-h{max-width:900px;margin:0 auto;padding:0 20px;text-align:center}
+/* 真實的晴空照片，左右接得起來，慢慢往左飄 */
+.sky{--sw:max(1900px,100vw);position:absolute;left:0;top:0;bottom:0;width:calc(var(--sw)*2);background:url(images/sky.webp) 0 35%/var(--sw) auto repeat-x;animation:skyDrift 150s linear infinite}
+@keyframes skyDrift{to{transform:translateX(-50%)}}
+@media(max-width:700px){.sky{--sw:1180px}}
+.tr-h{position:relative;max-width:900px;margin:0 auto;padding:0 20px;text-align:center}
 .tr-h h2{display:block;font:400 clamp(28px,4.4vw,48px)/1.25 "LXGW Marker Gothic","Chiron GoRound TC",sans-serif;margin:0 0 14px;text-wrap:balance}
 .tr-h p{margin:0;font-size:clamp(17px,2vw,21px);font-weight:500;line-height:1.75;text-wrap:balance}
 .tr{position:relative;height:clamp(300px,38vw,430px);margin-top:10px}
