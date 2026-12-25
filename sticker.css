@@ -115,8 +115,10 @@ html.sticker .opt.size[data-id=other]::before{opacity:.45}
 @keyframes skyDrift{to{transform:translateX(-50%)}}
 @media(max-width:700px){.sky{--sw:1180px}}
 .tr-h{position:relative;max-width:900px;margin:0 auto;padding:0 20px;text-align:center}
-.tr-h h2{display:block;font:400 clamp(28px,4.4vw,48px)/1.25 "LXGW Marker Gothic","Chiron GoRound TC",sans-serif;margin:0 0 14px;text-wrap:balance}
+.tr-h h2{display:block;font:400 clamp(22px,6.1vw,48px)/1.25 "LXGW Marker Gothic","Chiron GoRound TC",sans-serif;margin:0 0 14px;text-wrap:balance}
 .tr-h p{margin:0;font-size:clamp(17px,2vw,21px);font-weight:500;line-height:1.75;text-wrap:balance}
+.tr-h p{word-break:keep-all}
+.tr-h p+p{margin-top:.9em}
 .tr{position:relative;height:clamp(300px,38vw,430px);margin-top:10px}
 .hill{position:absolute;bottom:0;left:-400px;width:calc(100% + 400px);height:60%;background:radial-gradient(ellipse 260px 150px at 50% 100%,#9bdcbd 99%,transparent) 0 100%/400px 100% repeat-x;animation:cHill 40s linear infinite}
 .hill.near{height:44%;background:radial-gradient(ellipse 250px 100px at 50% 100%,#74c9a3 99%,transparent) 0 100%/400px 100% repeat-x;animation-duration:18s}
