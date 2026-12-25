@@ -49,8 +49,8 @@
     "en": "Which style would you like?"
   },
   "s2note": {
-    "zh": "也可以選手繪、混搭，或附上參考圖。照片是實拍作品，照片造型的插畫為示意；實際款式會在詢價時確認。",
-    "en": "You can also choose hand-drawn, a mix, or send a reference picture. Photos are real cakes; the photo-cake drawing is only an illustration. Final details are confirmed when you ask for a quote."
+    "zh": "也可以選手繪、混搭，或附上參考圖。照片是實拍作品，實際款式會在詢價時確認。",
+    "en": "You can also choose hand-drawn, a mix, or send a reference picture. Photos are real cakes. Final details are confirmed when you ask for a quote."
   },
   "s3": {
     "zh": "想吃哪一口？",
@@ -319,5 +319,13 @@
   "yuan": {
     "zh": " 元",
     "en": " NT$"
+  },
+  "seaTitle": {
+    "zh": "蛋糕，浮上來了",
+    "en": "Cakes, rising from the cream"
+  },
+  "seaGo": {
+    "zh": "翻過來看看",
+    "en": "Take a closer look"
   }
 }

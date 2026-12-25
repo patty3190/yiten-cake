@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="cream">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>憶點甜 Low-sugar desserts shop</title>
-<meta name="claude:search" content="A bilingual (Traditional Chinese and English) website for a small low-sugar custom cake shop. Visitors pick who the cake is for, its style, flavour, size, colours and dietary needs, then copy a ready-made inquiry message and open the shop's LINE account. Includes a gallery of past cakes, soft pink and wine-red colours, and gentle animations.">
+<meta name="claude:search" content="A bilingual (Traditional Chinese and English) website for a small low-sugar custom cake shop. Visitors pick who the cake is for, its style, flavour, size, colours and dietary needs, then copy a ready-made inquiry message and open the shop's LINE account. Includes a gallery of past cakes, a strawberry-milk pink look with dripping cream, and cakes that rise out of a cream sea.">
 <meta name="description" content="憶點甜 Low-sugar desserts shop・客製蛋糕圖文選單，挑選造型、口味、尺寸與配色，一鍵整理詢價格式傳到官方 LINE。">
 <link rel="icon" href="images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=LXGW+WenKai+TC:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=LXGW+WenKai+TC:wght@400;700&family=Chiron+GoRound+TC:wght@500;700;800&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="cream.css">
 </head>
 <body>
 
@@ -49,6 +50,7 @@
 </section>
 
 <section id="design" class="design">
+  <div class="drops" aria-hidden="true"><i style="left:12%;animation-delay:0.0s"></i><i style="left:31%;animation-delay:1.7s"></i><i style="left:58%;animation-delay:3.4s"></i><i style="left:83%;animation-delay:5.1s"></i></div>
   <div class="wrap narrow">
 
     <div class="step reveal" id="step1">
@@ -60,7 +62,7 @@
       <h2><span class="num">2</span><span data-i18n="s2">你想做哪種造型？</span></h2>
       <div class="grid3" data-group="shape" data-type="single"></div>
       <div class="chips mt" data-group="shapeExtra" data-type="multi"></div>
-      <p class="note" data-i18n="s2note">也可以選手繪、混搭，或附上參考圖。照片是實拍作品，照片造型的插畫為示意；實際款式會在詢價時確認。</p>
+      <p class="note" data-i18n="s2note">也可以選手繪、混搭，或附上參考圖。照片是實拍作品，實際款式會在詢價時確認。</p>
     </div>
 
     <div class="step reveal" id="step3">
@@ -147,6 +149,16 @@
 </section>
 
 <section id="gallery" class="gallery">
+  <div class="stage" id="sea" hidden>
+    <div class="sea-tx">
+      <h2 data-i18n="seaTitle">蛋糕，浮上來了</h2>
+      <p id="seaName"></p>
+      <button type="button" class="btn" id="seaGo" data-i18n="seaGo">翻過來看看</button>
+    </div>
+    <div class="sea-cake"><img alt=""></div>
+    <i class="splash" aria-hidden="true"></i>
+    <div class="sea-menu"></div>
+  </div>
   <div class="wrap">
     <div class="g-head reveal">
       <div>
@@ -226,6 +238,7 @@
 <a class="float-line" href="https://line.me/R/ti/p/@hhr1639h" target="_blank" rel="noopener" aria-label="LINE">LINE</a>
 
 <script src="scenes.js"></script>
+<script src="cream.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

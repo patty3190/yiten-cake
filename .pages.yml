@@ -13,6 +13,7 @@ content:
       - { name: image, label: "照片", type: image, required: true }
       - { name: zh, label: "中文名稱", type: string, required: true }
       - { name: en, label: "英文名稱", type: string }
+      - { name: cut, label: "去背照片（選填，有放才會出現在「蛋糕浮上來」）", type: image }
   - name: options
     label: "選單選項"
     type: file
@@ -39,7 +40,7 @@ content:
           - { name: zhSub, label: "中文小字", type: string }
           - { name: en, label: "英文", type: string }
           - { name: enSub, label: "英文小字", type: string }
-          - { name: image, label: "圖片（留空會顯示插畫）", type: image }
+          - { name: image, label: "圖片（留空會顯示插畫；去背的 .webp 會浮在草莓牛奶裡）", type: image }
       - name: shapeExtra
         label: "2. 造型（其他小按鈕）"
         type: object
@@ -416,6 +417,18 @@ content:
         fields:
           - { name: zh, label: "中文", type: text }
           - { name: en, label: "英文", type: text }
+      - name: seaTitle
+        label: "蛋糕浮上來｜標題"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
+      - name: seaGo
+        label: "蛋糕浮上來｜按鈕"
+        type: object
+        fields:
+          - { name: zh, label: "中文", type: string }
+          - { name: en, label: "英文", type: string }
       - name: galPause
         label: "作品集｜暫停按鈕（報讀用）"
         type: object

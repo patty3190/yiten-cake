@@ -23,7 +23,7 @@ function renderGroups(){
     box.innerHTML = list.map(o => {
       const t = ttl(o), s = sub(o), id = esc(o.id), on = state[g].includes(o.id);
       if (g === 'who') return `<button type="button" class="opt who" data-id="${id}" data-scene="${whoScene.key(o.id)}" aria-pressed="${on}"><span class="scene">${whoScene.svg(o.id)}</span><span class="txt"><em aria-hidden="true">${esc(o.orn || '')}</em><b>${esc(t)}</b><span>${esc(s)}</span></span></button>`;
-      if (g === 'shape') return `<button type="button" class="opt card" data-id="${id}" aria-pressed="${on}"><div class="pic">${o.image ? `<img src="${esc(imgPath(o.image))}" alt="" loading="lazy">` : photoCakeSVG}</div><b>${esc(t)}</b><span>${esc(s)}</span></button>`;
+      if (g === 'shape') return `<button type="button" class="opt card" data-id="${id}" aria-pressed="${on}"><div class="pic${/\.webp$/i.test(o.image) ? ' cut' : ''}">${o.image ? `<img src="${esc(imgPath(o.image))}" alt="" loading="lazy">` : photoCakeSVG}</div><b>${esc(t)}</b><span>${esc(s)}</span></button>`;
       if (g === 'color') return `<button type="button" class="opt card" data-id="${id}" aria-pressed="${on}"><div class="pic">${colorCake(safeColor(o.second), safeColor(o.main))}</div><b>${esc(t)}</b><div class="dots">${[o.main, o.second].map(c=>`<i style="background:${safeColor(c)}"></i>`).join('')}</div><span>${esc(s)}</span></button>`;
       if (g === 'flavor') return `<button type="button" class="chip fruit" data-id="${id}" aria-pressed="${on}"><i style="--c:${safeColor(o.color)}"></i>${esc(t)}</button>`;
       if (g === 'fruit') { const tag = lang === 'en' ? o.enTag : o.zhTag; return `<button type="button" class="chip fruit" data-id="${id}" aria-pressed="${on}"><i style="--c:${safeColor(o.color)}"></i>${esc(t)}${tag ? `<small>${esc(tag)}</small>` : ''}</button>`; }
@@ -188,6 +188,7 @@ function applyLang(){
   document.title = lang === 'zh' ? '憶點甜 Low-sugar desserts shop｜設計我的蛋糕' : 'Yi Dian Tian · Low-sugar desserts shop | Design my cake';
   heroTitle(); heroLabel(); heroStart();
   renderGroups(); renderGallery(); buildSummary(false);
+  cream.render(GALLERY.map((g, i) => ({i, src:imgPath(g.cut), name:ttl(g)})).filter(c => c.src), i => openView(i));
 }
 $('#langBtn').addEventListener('click', () => {
   lang = lang === 'zh' ? 'en' : 'zh';
