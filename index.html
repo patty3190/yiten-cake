@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant" class="sticker">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>憶點甜 Low-sugar desserts shop</title>
-<meta name="claude:search" content="A bilingual (Traditional Chinese and English) website for a small low-sugar custom cake shop. Visitors pick who the cake is for, its style, flavour, size, colours and dietary needs, then copy a ready-made inquiry message and open the shop's LINE account. Includes a gallery of past cakes, soft pink and wine-red colours, and gentle animations.">
+<meta name="claude:search" content="A bilingual (Traditional Chinese and English) website for a small low-sugar custom cake shop. Visitors pick who the cake is for, its style, flavour, size, colours and dietary needs, then copy a ready-made inquiry message and open the shop's LINE account. Includes a gallery of past cakes, colourful sticker-style tiles for each step, a little train carrying real cakes, and lively animations.">
 <meta name="description" content="憶點甜 Low-sugar desserts shop・客製蛋糕圖文選單，挑選造型、口味、尺寸與配色，一鍵整理詢價格式傳到官方 LINE。">
 <link rel="icon" href="images/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=LXGW+WenKai+TC:wght@400;700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=LXGW+WenKai+TC:wght@400;700&family=Chiron+GoRound+TC:wght@500;700;800&family=LXGW+Marker+Gothic&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="sticker.css">
 </head>
 <body>
 
@@ -60,7 +61,7 @@
       <h2><span class="num">2</span><span data-i18n="s2">你想做哪種造型？</span></h2>
       <div class="grid3" data-group="shape" data-type="single"></div>
       <div class="chips mt" data-group="shapeExtra" data-type="multi"></div>
-      <p class="note" data-i18n="s2note">也可以選手繪、混搭，或附上參考圖。照片是實拍作品，照片造型的插畫為示意；實際款式會在詢價時確認。</p>
+      <p class="note" data-i18n="s2note">也可以選手繪、混搭，或附上參考圖。照片是實拍作品，實際款式會在詢價時確認。</p>
     </div>
 
     <div class="step reveal" id="step3">
@@ -146,6 +147,23 @@
   </div>
 </section>
 
+<section id="train" class="train" hidden>
+  <div class="sky" aria-hidden="true">
+    <svg class="bow" viewBox="0 0 600 300"><g fill="none" stroke-width="18"><path d="M20 300a280 280 0 0 1 560 0" stroke="#ff9db3"/><path d="M37 300a263 263 0 0 1 526 0" stroke="#ffc08a"/><path d="M54 300a246 246 0 0 1 492 0" stroke="#ffe08a"/><path d="M71 300a229 229 0 0 1 458 0" stroke="#b4ebc8"/><path d="M88 300a212 212 0 0 1 424 0" stroke="#a5dcf7"/><path d="M105 300a195 195 0 0 1 390 0" stroke="#d8c7ff"/></g></svg>
+    <svg class="sun" viewBox="0 0 200 200"><g class="ray" fill="#ffc94d"><path d="M100 6l9 20H91z" transform="rotate(0 100 100)"/><path d="M100 6l9 20H91z" transform="rotate(30 100 100)"/><path d="M100 6l9 20H91z" transform="rotate(60 100 100)"/><path d="M100 6l9 20H91z" transform="rotate(90 100 100)"/><path d="M100 6l9 20H91z" transform="rotate(120 100 100)"/><path d="M100 6l9 20H91z" transform="rotate(150 100 100)"/><path d="M100 6l9 20H91z" transform="rotate(180 100 100)"/><path d="M100 6l9 20H91z" transform="rotate(210 100 100)"/><path d="M100 6l9 20H91z" transform="rotate(240 100 100)"/><path d="M100 6l9 20H91z" transform="rotate(270 100 100)"/><path d="M100 6l9 20H91z" transform="rotate(300 100 100)"/><path d="M100 6l9 20H91z" transform="rotate(330 100 100)"/></g><circle cx="100" cy="100" r="64" fill="#fff"/><circle cx="100" cy="100" r="56" fill="#ffd75e"/><g fill="#33223a"><circle cx="82" cy="96" r="5"/><circle cx="118" cy="96" r="5"/></g><path d="M90 108q10 10 20 0" fill="none" stroke="#33223a" stroke-width="4.5" stroke-linecap="round"/><g fill="#ff9d7c"><circle cx="70" cy="110" r="7"/><circle cx="130" cy="110" r="7"/></g></svg>
+    <div class="clouds"></div>
+    <svg class="bal b1" viewBox="-8 -8 116 156"><path d="M50 0C16 0 0 24 0 48c0 26 24 42 36 56h28c12-14 36-30 36-56C100 24 84 0 50 0zM38 112h24v20H38z" fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"/><path d="M50 0C16 0 0 24 0 48c0 26 24 42 36 56h28c12-14 36-30 36-56C100 24 84 0 50 0z" fill="#ff8aa3"/><path d="M50 0C30 0 24 26 24 48c0 24 10 44 18 56h16c8-12 18-32 18-56C76 26 70 0 50 0z" fill="#ffe08a"/><path d="M50 0c-8 0-10 26-10 48 0 24 4 44 6 56h8c2-12 6-32 6-56C60 26 58 0 50 0z" fill="#ff8aa3"/><path d="M38 104l2 12M62 104l-2 12" stroke="#9a6a48" stroke-width="3"/><path d="M38 114h24l-3 18H41z" fill="#c98d5b"/></svg>
+    <svg class="bal b2" viewBox="-8 -8 116 156"><path d="M50 0C16 0 0 24 0 48c0 26 24 42 36 56h28c12-14 36-30 36-56C100 24 84 0 50 0zM38 112h24v20H38z" fill="#fff" stroke="#fff" stroke-width="14" stroke-linejoin="round"/><path d="M50 0C16 0 0 24 0 48c0 26 24 42 36 56h28c12-14 36-30 36-56C100 24 84 0 50 0z" fill="#8f7fe0"/><path d="M50 0C30 0 24 26 24 48c0 24 10 44 18 56h16c8-12 18-32 18-56C76 26 70 0 50 0z" fill="#d8c7ff"/><path d="M50 0c-8 0-10 26-10 48 0 24 4 44 6 56h8c2-12 6-32 6-56C60 26 58 0 50 0z" fill="#8f7fe0"/><path d="M38 104l2 12M62 104l-2 12" stroke="#9a6a48" stroke-width="3"/><path d="M38 114h24l-3 18H41z" fill="#c98d5b"/></svg>
+    <div class="clouds near"></div>
+  </div>
+  <div class="tr-h">
+    <h2 data-i18n="trainTitle">每一個蛋糕都承載著祝福與期盼</h2>
+    <p data-i18n="trainLine1">在特別的日子裡 製作獨一無二的蛋糕讓幸福延續</p>
+    <p data-i18n="trainLine2">來看看有沒有你心儀的蛋糕吧</p>
+  </div>
+  <div class="tr"><div class="hill"></div><div class="hill near"></div><div class="tr-run"></div><div class="rail"></div></div>
+</section>
+
 <section id="gallery" class="gallery">
   <div class="wrap">
     <div class="g-head reveal">
@@ -166,6 +184,7 @@
 <section id="send" class="send">
   <div class="wrap narrow">
     <div class="card-send reveal">
+      <div class="flap" aria-hidden="true"></div>
       <h2 class="plain big-h" data-i18n="sendTitle">把你的搭配傳給菲菲</h2>
       <p data-i18n="sendLead">點選喜歡的搭配，填寫取貨資訊，再複製整理好的需求傳到官方 LINE。有參考圖或需要避開的食材，也請一起告訴我。</p>
       <p class="sub small" data-i18n="sendNote">採預約客製，檔期與報價由官方 LINE 回覆確認。</p>
@@ -226,6 +245,7 @@
 <a class="float-line" href="https://line.me/R/ti/p/@hhr1639h" target="_blank" rel="noopener" aria-label="LINE">LINE</a>
 
 <script src="scenes.js"></script>
+<script src="sticker.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
